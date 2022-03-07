@@ -1,19 +1,15 @@
 import React from 'react';
 import Header from '../components/Header/Header';
 import './pageStyles/HomePage.css';
+import LandingSection from '../components/LandingSection/LandingSection';
+import Jumbotron from '../components/Jumbrotron/Jumbotron';
 
 function HomePage() {
   return (
     <div>
       <Header />
-      <section className='landing-page-tagline' >
-        <div>
-          
-        </div>
-        <div>
-
-        </div>
-      </section>
+      <LandingSection />
+      <Jumbotron />
     </div>
   )
 }
