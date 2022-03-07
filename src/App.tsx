@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Link, Routes, Route } from "react-router-dom";
 import HomePage from './pages/HomePage';
+import EarlyAccess from './pages/EarlyAccess';
 
 function App() {
   return (
@@ -8,6 +9,7 @@ function App() {
       <Router>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/early-access" element={<EarlyAccess />} />
         </Routes>
       </Router>
       
