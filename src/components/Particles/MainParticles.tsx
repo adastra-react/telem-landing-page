@@ -1,0 +1,105 @@
+import React from 'react';
+import Particles from 'react-tsparticles';
+import './MainParticles.css'
+
+function MainParticles() {
+
+    const particlesInit = (main: any) => {
+        console.log(main);
+    
+        // you can initialize the tsParticles instance (main) here, adding custom shapes or presets
+      };
+    
+      const particlesLoaded = (container: any) => {
+        console.log(container);
+      };
+
+  return (
+    <div>
+         <Particles
+        id="tsparticles"
+        //   init={particlesInit}
+        //   loaded={particlesLoaded}
+        options={{
+        // background: {
+        //   color: {
+        //     value: "#0d47a1",
+        //   },
+        // },
+        fpsLimit: 120,
+        interactivity: {
+          events: {
+            onClick: {
+              enable: true,
+              mode: "attract",
+            },
+            onHover: {
+              enable: true,
+              mode: "connect",
+            },
+            resize: true,
+          },
+          modes: {
+            bubble: {
+              distance: 420,
+              duration: 10,
+              opacity: 0.2,
+              size: 5,
+            },
+            push: {
+              quantity: 4,
+            },
+            repulse: {
+              distance: 50,
+              duration: 0.4,
+            },
+          },
+        },
+        particles: {
+          color: {
+            value: "#35add8",
+          },
+          links: {
+            color: "#fff",
+            distance: 100,
+            enable: true,
+            opacity: 0.2,
+            width: 2.3,
+          },
+          collisions: {
+            enable: true,
+          },
+          move: {
+            direction: "none",
+            enable: true,
+            outMode: "bounce",
+            random: false,
+            speed: 1,
+            straight: false,
+          },
+          number: {
+            density: {
+              enable: true,
+              area: 800,
+            },
+            value: 100,
+          },
+          opacity: {
+            value: 0.2,
+          },
+          shape: {
+            type: "circle",
+          },
+          size: {
+            random: true,
+            value: 4,
+          },
+        },
+        detectRetina: true,
+      }}
+    />
+    </div>
+  )
+}
+
+export default MainParticles

@@ -1,0 +1,8 @@
+#tsparticles {
+    height: 100%;
+    width: 20%;
+    position: relative;
+    z-index: -10 !important;
+    top: 0;
+    opacity: 0.6;
+}

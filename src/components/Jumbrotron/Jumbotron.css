@@ -1,3 +1,47 @@
+@font-face {
+    font-family: 'Graphik-web';
+    src: url('../../assets/fonts/graphik/GraphikMedium.otf');
+}
+
+@font-face {
+    font-family: 'Inter-Regular';
+    src: url('../../assets/fonts/inter/Inter-Regular.ttf');
+}
+
 .jumbotron{
-    height: 500px;
+    height: 380px;
+    padding: 60px 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    margin: 0 300px;
+}
+
+.jumbotron-item-img{
+    height: 60px;
+}
+
+.jumbotron-container{
+    
+    
+    text-align: left;
+    height: 402px;
+    width: 270px;
+}
+
+.jumbotron-item-img-cont{
+    height: 100px;
+}
+
+.jumbotron-item-cont-header{
+    color: aliceblue;
+    font-family: 'Graphik-web';
+    margin-bottom: 24px;
+}
+
+.jumbotron-item-subject{
+    color: aliceblue;
+    font-size: 17px;
+    font-family: 'Inter-Regular';
+    color: #c4c4c4;
 }
