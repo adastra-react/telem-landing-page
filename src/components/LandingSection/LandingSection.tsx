@@ -4,13 +4,13 @@ import SmartCityImage from '../../assets/images/SVG/home-illlustration.svg'
 
 function LandingSection() {
   return (
-    <div>
+    <div className='landing-section'>
       <section className='landing-page-tagline' >
         <div className="landing-page-cont">
           <div className='landing-section-main-text-cont'>
-            <h1 className='landing-section-main-text' >The platform for local-first software</h1>
+            <h1 className='landing-section-main-text' >Manage and control smart spaces</h1>
             <div className="early-access-info-cont">
-              <p className='landing-section-secondary-text'>Don’t write real-time APIs. Move your database to the browser. Homebase keeps local data in sync so you can build fast and collaborative React apps.</p>
+              <p className='landing-section-secondary-text'>Create, control, assign and manage multiple smart building spaces anywhere in the world using our mobile or web application.</p>
               <div className='landing-page-input-container'>
                 <input placeholder='Your email' type="email" name="" id="" />
                 <button type="submit">Request early access</button>

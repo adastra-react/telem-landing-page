@@ -8,8 +8,18 @@
     src: url('../../assets/fonts/inter/Inter-Regular.ttf');
 }
 
+.landing-section{
+    display: flex;
+    justify-content: space-around;
+}
+
 .landing-page-tagline{
-    /* padding: ; */
+    /* display: flex;
+    flex-direction: row;
+    justify-content: space-between; */
+    padding: 0;
+    width: 1303px;
+    max-width: 1303px;
     z-index: 100;
 }
 
@@ -55,27 +65,24 @@
     width: 238px;
     padding: 0;
     margin: 0;
-    border-radius: 10px;
+    border-radius: 12px;
     border: none;
     background-color: #171717;
 }
-
-/* .landing-page-input-container > input[type="email"] {
-    padding: 12px 16px;
-    color: aliceblue;
-} */
 
 .landing-page-input-container > button {
     width: 238px;
     margin: 0;
     padding: 0;
     height: 100%;
-    border-radius: 10px;
+    border-radius: 12px;
     border: none;
     background-color: #35add8;
     color: aliceblue;
+    letter-spacing: .5px;
+    font-weight: bold;
     font-family: 'Inter-Regular';
-    font-family: 20px;
+    font-family: 22px;
 }
 
 .landing-page-input-container > button:hover {
@@ -88,7 +95,7 @@
   }
 
 .landing-page-cont{
-    margin: 100px 300px 100px 300px;
+    margin: 100px 0px 100px 0px;
     display: flex;
     flex-direction: row;
     justify-content: space-between;

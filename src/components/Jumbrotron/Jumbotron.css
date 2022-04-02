@@ -14,19 +14,23 @@
     display: flex;
     flex-direction: row;
     justify-content: space-around;
-    margin: 0 300px;
+    /* margin: 0 300px; */
+}
+
+.jumbotron-outter-cont{
+    display: flex;
+    justify-content: space-between;
+    width: 1303px;
 }
 
 .jumbotron-item-img{
-    height: 60px;
+    height: 70px;
 }
 
-.jumbotron-container{
-    
-    
+.jumbotron-container{ 
     text-align: left;
     height: 402px;
-    width: 270px;
+    width: 290px;
 }
 
 .jumbotron-item-img-cont{
