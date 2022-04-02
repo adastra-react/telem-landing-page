@@ -8,8 +8,8 @@ function App() {
     <div>
       <Router>
         <Routes>
-          <Route path="/" element={<HomePage />} />
           <Route path="/early-access" element={<EarlyAccess />} />
+          <Route path="/" element={<HomePage />} />
         </Routes>
       </Router>
       

@@ -9,7 +9,7 @@
 }
 
 .header{
-    background-color: #000;
+    /* background-color: #000; */
     display: flex;
     justify-content: space-between;
     padding: 3em 3em;
@@ -28,12 +28,12 @@
     display: flex;
     justify-content:space-between;
     align-items:baseline;
-    width: 130px;
+    width: 120px;
 }
 
 .logo-img{
-    height: 45px;
-    width: 45px;
+    height: 55px;
+    width: 55px;
 }
 
 .early-access-button{

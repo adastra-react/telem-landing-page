@@ -63,7 +63,7 @@ function MainParticles() {
             color: "#fff",
             distance: 100,
             enable: true,
-            opacity: 0.2,
+            opacity: 0.1,
             width: 2.3,
           },
           collisions: {
@@ -74,7 +74,7 @@ function MainParticles() {
             enable: true,
             outMode: "bounce",
             random: false,
-            speed: 1,
+            speed: 0.5,
             straight: false,
           },
           number: {
@@ -82,7 +82,7 @@ function MainParticles() {
               enable: true,
               area: 800,
             },
-            value: 100,
+            value: 80,
           },
           opacity: {
             value: 0.2,
@@ -92,7 +92,7 @@ function MainParticles() {
           },
           size: {
             random: true,
-            value: 4,
+            value: 2,
           },
         },
         detectRetina: true,
