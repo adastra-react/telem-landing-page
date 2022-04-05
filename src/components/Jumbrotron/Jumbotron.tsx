@@ -3,6 +3,8 @@ import './Jumbotron.css';
 import EyeScanerIcon from '../../assets/icons/SVG/eye-scanner.svg'
 import SatelliteIcon from '../../assets/icons/SVG/satellite.svg'
 import MotherBoardIcon from '../../assets/icons/SVG/motherboard.svg'
+import MotherBoardIconNoOutline from '../../assets/images/SVG/motherboard-no-outline.svg'
+import UpdateIcon from '../../assets/icons/SVG/update.svg'
 import PlaceHolder2 from '../../assets/images/softwaredevelopment.png'
 
 function Jumbotron() {
@@ -30,7 +32,7 @@ function Jumbotron() {
             <div className="jumbotron-container">
                 <div className='jumbotron-item-cont'>
                     <div className='jumbotron-item-img-cont'>
-                        <img className='jumbotron-item-img' src={MotherBoardIcon} alt="" />
+                        <img className='jumbotron-item-img' src={MotherBoardIconNoOutline} alt="" />
                     </div>
                     <h2 className='jumbotron-item-cont-header'>Uptime and Updates</h2>
                     <p className='jumbotron-item-subject'>We ensure that connected gateway systems gets updated and maintain system uptime.</p>
