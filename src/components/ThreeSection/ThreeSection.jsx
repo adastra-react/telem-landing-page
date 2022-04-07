@@ -24,7 +24,6 @@ function ThreeSection() {
       },
       [camera, gl]
     );
-    // console.log(camera.position);
     return null;
   };
 
@@ -76,7 +75,6 @@ function ThreeSection() {
                             </div>
                           </li>
                         </ul>
-                        {/* <p className='three-section-paragraph' >"Lorem, ipsum dolor sit amet consectetur adipisicing elit. Harum in doloribus nisi neque, architecto aspernatur, voluptatibus et soluta eius culpa blanditiis numquam vel exercitationem quas! Animi sapiente libero tempore ea!"</p> */}
                       </div>
                     </div>
                 </div>
