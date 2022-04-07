@@ -1,0 +1,121 @@
+@font-face {
+    font-family: 'Graphik-web';
+    src: url('../../assets/fonts/graphik/GraphikMedium.otf');
+}
+
+@font-face {
+    font-family: 'Inter-Regular';
+    src: url('../../assets/fonts/inter/Inter-Regular.ttf');
+}
+
+
+.footer {
+    /* margin-top: 200px; */
+    margin: 0;
+    padding: 0;
+    height: 600px;
+    /* background-color:  #ffffff; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-container{
+    height: 100%;
+    /* background-color: rgb(40, 44, 43); */
+    width: 1303px;
+    max-width: 1303px;
+}
+
+.top-footer-section{
+    height: 50%;
+    /* background-color: rgb(175, 175, 175); */
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    /* display: grid;
+    place-items: center; */
+}
+
+.bottom-footer-section{
+    height: 20%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    /* background-color: rgb(174, 180, 178); */
+    /* display: grid;
+    place-items: center; */
+}
+
+.footer-top-section-container{
+    height: 210px;
+    width: 250px;
+    /* background-color: aqua; */
+}
+
+.footer-top-section-container > p {
+    font-family: "Inter-Regular", sans-serif;
+    font-size: 15px;
+    color: aliceblue;
+}
+
+.footer-top-section-container > h2 {
+    font-family: "Inter-Regular", sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    padding-bottom: 20px;
+    color: aliceblue;
+}
+
+.footer-img{
+    height: 100%;
+    align-self: flex-start;
+    /* width: auto; */
+}
+
+/* Styling a single div from the group */
+.footer-bottom-section-container{
+    height: 88px;
+    width: 250px;
+
+    /* background-color: aqua; */
+}
+
+.footer-logo-container{
+    display: flex;
+    /* justify-content:space-between; */
+    align-items: baseline;
+    flex-direction: row;
+    /* width: 100%; */
+    /* background-color: aqua; */
+}
+/* Styling a single div from the group */
+
+.footer-bottom-section-container > h1 {
+    font-family: "Inter-Regular", sans-serif;
+    margin: 0;
+    font-size: 25px;
+    color: aliceblue;
+}
+
+.footer-img-bottom{
+    height: 70%;
+    /* align-self: flex-start; */
+    /* width: auto; */
+}
+
+.footer-icon-container{
+    display: flex;
+    /* justify-content:space-around; */
+    align-items: center;
+    /* align-items:flex-end */
+    /* width: 100%; */
+    /* background-color: aqua; */   
+}
+
+.footer-icon-container > img{
+    height: 30px;
+    padding-right: 30px;
+}
