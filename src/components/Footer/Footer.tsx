@@ -1,7 +1,6 @@
 import React from 'react'
 import './Footer.css'
 import Logo from '../../assets/images/SVG/logo-outline.svg';
-// import LogoOutlineWithText from '../../assets/images/SVG/logo-outline-text.svg';
 import Blob from '../../assets/images/SVG/blob.svg';
 import GitHubLogo from '../../assets/images/SVG/github-logo.svg';
 import TwitterLogo from '../../assets/images/SVG/twitter-logo.svg';
