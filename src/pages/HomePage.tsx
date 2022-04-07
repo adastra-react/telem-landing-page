@@ -6,6 +6,7 @@ import Jumbotron from '../components/Jumbrotron/Jumbotron';
 import MainParticles from '../components/Particles/MainParticles';
 import ThreeSection from '../components/ThreeSection/ThreeSection';
 import CasesSection from '../components/CasesSection/CasesSection';
+import Footer from '../components/Footer/Footer';
 
 function HomePage() {
   return (
@@ -15,6 +16,7 @@ function HomePage() {
       <Jumbotron />
       <ThreeSection/>
       <CasesSection />
+      <Footer/>
       <MainParticles />
     </div>
   )
