@@ -5,7 +5,7 @@ import TelemGate from '../../assets/models/TelemGate';
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
 import Avatar from '../../assets/images/avatar.png';
-import RaspberryPiLogo from '../../assets/images/SVG/rasp-logo.svg';
+import RaspberryPiLogo from '../../assets/images/SVG/raspberry-pi-logo.svg';
 import CheckIcon from '../../assets/images/SVG/check.svg';
 
 function ThreeSection() {
@@ -38,7 +38,7 @@ function ThreeSection() {
                 <div className="three-section-model-1">
                     <div className="para-heading-section-cont">
                         <div className="para-sub-section-content-cont">
-                            <p className='para-heading-section-content'>Telem Gate <em>/</em> <span>Gateway</span></p>
+                            <p className='para-heading-section-content'>Telem Gate <em>/</em> <span>Gateway</span><em>/</em> <span>Powered By</span></p>
                             <a className='rasp-pi-ref' href="https://www.raspberrypi.org/" target='_blank'><img className='rasp-pi-img' src={RaspberryPiLogo} alt="" srcset="" /></a>
                         </div>
                     </div>
