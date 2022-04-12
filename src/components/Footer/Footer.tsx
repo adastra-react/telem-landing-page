@@ -4,6 +4,8 @@ import Logo from '../../assets/images/SVG/logo-outline.svg';
 import Blob from '../../assets/images/SVG/blob.svg';
 import GitHubLogo from '../../assets/images/SVG/github-logo.svg';
 import TwitterLogo from '../../assets/images/SVG/twitter-logo.svg';
+import InstagramLogo from '../../assets/images/SVG/instagram-logo.svg';
+import LinkedInLogo from '../../assets/images/SVG/linkedin-logo.svg';
 
 function Footer() {
   return (
@@ -38,6 +40,8 @@ function Footer() {
                 <div className="footer-bottom-section-container footer-icon-container">
                     <img src={GitHubLogo} alt="" />
                     <img src={TwitterLogo} alt="" />
+                    <img src={LinkedInLogo} alt="" />
+                    <img src={InstagramLogo} alt="" />
                 </div>
                 <div className="footer-bottom-section-container">
 
