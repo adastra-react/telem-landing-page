@@ -91,7 +91,7 @@
 
 .landing-page-input-container > input::placeholder {
     color: #949292;
-    padding: 12px 16px;  
+    /* padding: 12px 16px;   */
 }
 
 .landing-page-input-container > input[type=email] {
