@@ -21,7 +21,7 @@ function MainParticles() {
   return (
     <div>
          <Particles id="tsparticles"
-          init={particlesInit}
+          // init={particlesInit}
           // loaded={particlesLoaded}
         options={{
         // background: {

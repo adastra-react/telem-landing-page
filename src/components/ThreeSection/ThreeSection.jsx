@@ -1,7 +1,7 @@
 import React, { useEffect, useState, Suspense, useRef } from 'react';
 import './ThreeSection.css';
 import { Canvas, useFrame, extend, useThree } from '@react-three/fiber';
-import TelemGate from '../../assets/models/TelemGate';
+import TelemGate from '../TelemGate/TelemGate';
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
 import Avatar from '../../assets/images/avatar.png';
