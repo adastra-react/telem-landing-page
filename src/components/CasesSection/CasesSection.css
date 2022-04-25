@@ -99,3 +99,29 @@
     text-decoration: none;
 }
 
+@media only screen and (max-width: 1163px) {
+    .usecase-card-cont {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: auto;
+        /* justify-content: space-around; */
+        margin-bottom: 88px;
+    }
+
+    .usecase-card {
+        margin: 20px 0;
+    }
+
+    .case-section{
+        height: auto;
+    }
+  }
+
+  @media only screen and (max-width: 400px) {
+    .usecase-section-cont{
+        width: 400px;
+        padding: 0px;
+        margin: 0px;
+    }
+  }

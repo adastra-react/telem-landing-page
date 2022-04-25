@@ -7,7 +7,7 @@ import { useGLTF } from '@react-three/drei'
 
 export default function TelemGate({ ...props }) {
   const group = useRef()
-  const { nodes, materials } = useGLTF('/telem-gate.glb')
+  const { nodes, materials } = useGLTF('/models/telem-gate.glb')
   return (
     <group ref={group} {...props} dispose={null}>
       <group position={[0.08, -8.3, 0.63]} rotation={[1.57, 0, 0]}>
@@ -199,4 +199,4 @@ export default function TelemGate({ ...props }) {
   )
 }
 
-useGLTF.preload('/telem-gate.glb')
+useGLTF.preload('/models/telem-gate.glb')
