@@ -20,7 +20,7 @@ function CasesSection() {
                     <img className='card-icon' src={HouseIcon} alt=""/>
                   </div>
                   <div className="card-text-cont">
-                    <p className='card-text'>adipisicing elit. Repudiandae expedita fugiat voluptates ex porro, voluptatibus consequuntur sit at.</p>
+                    <p className='card-text'>manage more than one house/apartment and proeperty from our dashboard.</p>
                   </div>
                   <div className="card-link-cont">
                     <a className='card-link' href="">Link</a>
@@ -31,7 +31,7 @@ function CasesSection() {
                     <img className='card-icon' src={KeyCardIcon} alt=""/>
                   </div>
                   <div className="card-text-cont">
-                    <p className='card-text'>adipisicing elit. Repudiandae expedita fugiat voluptates ex porro, voluptatibus consequuntur sit at.</p>
+                    <p className='card-text'>setup automated workflow self check-ins for inns/hotels/airbnb and villas.</p>
                   </div>
                   <div className="card-link-cont">
                     <a className='card-link' href="">Link</a>
@@ -42,7 +42,7 @@ function CasesSection() {
                     <img className='card-icon' src={HooksIcon} alt=""/>
                   </div>
                   <div className="card-text-cont">
-                    <p className='card-text'>adipisicing elit. Repudiandae expedita fugiat voluptates ex porro, voluptatibus consequuntur sit at.</p>
+                    <p className='card-text'>enterprise access management and power control for office spaces/conference rooms.</p>
                   </div>
                   <div className="card-link-cont">
                     <a className='card-link' href="">Link</a>
