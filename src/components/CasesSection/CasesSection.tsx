@@ -20,7 +20,7 @@ function CasesSection() {
                     <img className='card-icon' src={HouseIcon} alt=""/>
                   </div>
                   <div className="card-text-cont">
-                    <p className='card-text'>manage more than one house/apartment and proeperty from our dashboard.</p>
+                    <p className='card-text'>manage one or more Airbnb property from our dashboard.</p>
                   </div>
                   <div className="card-link-cont">
                     <a className='card-link' href="">Link</a>
@@ -31,7 +31,7 @@ function CasesSection() {
                     <img className='card-icon' src={KeyCardIcon} alt=""/>
                   </div>
                   <div className="card-text-cont">
-                    <p className='card-text'>setup automated workflow self check-ins for inns/hotels/airbnb and villas.</p>
+                    <p className='card-text'>Create fully managed self-checkin app solution for guests </p>
                   </div>
                   <div className="card-link-cont">
                     <a className='card-link' href="">Link</a>
@@ -42,7 +42,7 @@ function CasesSection() {
                     <img className='card-icon' src={HooksIcon} alt=""/>
                   </div>
                   <div className="card-text-cont">
-                    <p className='card-text'>enterprise access management and power control for office spaces/conference rooms.</p>
+                    <p className='card-text'>Workflows(Coming Soon).</p>
                   </div>
                   <div className="card-link-cont">
                     <a className='card-link' href="">Link</a>
