@@ -46,32 +46,27 @@ function ThreeSection() {
                         <ul className='three-section-ul'>
                           <li className='three-section-list'>
                             <div className='three-section-list-inner-div'>
-                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Realtime system control over a peer to peer connection.</p>
+                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Securely Connects to telem management and control app.</p>
                             </div>
                           </li>
                           <li className='three-section-list'>
                             <div className='three-section-list-inner-div'>
-                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Device isolation(Allows only gateway to have internet connectivity and not paired devices).</p>
+                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Device isolation(Allows devices connected to gateway not have internet traffic).</p>
                             </div>
                           </li>
                           <li className='three-section-list'>
                             <div className='three-section-list-inner-div'>
-                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Pulls Regular patches and security updates.</p>
+                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Gateway access the telem network for regular udpates.</p>
                             </div>
                           </li>
                           <li className='three-section-list'>
                             <div className='three-section-list-inner-div'>
-                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Connects with telem management and control app easily.</p>
+                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Gateway reports potential downtime and errors to technicain to be analyzed fixed.</p>
                             </div>
                           </li>
                           <li className='three-section-list'>
                             <div className='three-section-list-inner-div'>
-                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Reports potential downtime and error to troubleshoot, diagnosed, and fixed.</p>
-                            </div>
-                          </li>
-                          <li className='three-section-list'>
-                            <div className='three-section-list-inner-div'>
-                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Custom automation.</p>
+                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Add smart devices.</p>
                             </div>
                           </li>
                         </ul>

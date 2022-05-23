@@ -8,9 +8,9 @@ function LandingSection() {
       <section className='landing-page-tagline' >
         <div className="landing-page-cont">
           <div className='landing-section-main-text-cont'>
-            <h1 className='landing-section-main-text' >Manage and control smart spaces</h1>
+            <h1 className='landing-section-main-text' >Take Control of Your Airbnb business</h1>
             <div className="early-access-info-cont">
-              <p className='landing-section-secondary-text'>Create, control, assign and manage multiple smart building spaces anywhere in the world using our mobile or web application.</p>
+              <p className='landing-section-secondary-text'>Take care of self-check-ins and smart airbnb management while guess focuses on relaxing</p>
               <div className='landing-page-input-container'>
                 <input placeholder='Your email' type="email" name="" id="" />
                 <button type="submit">Request early access</button>

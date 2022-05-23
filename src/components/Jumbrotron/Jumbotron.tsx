@@ -16,8 +16,8 @@ function Jumbotron() {
                     <div className='jumbotron-item-img-cont'>
                         <img className='jumbotron-item-img' src={EyeScanerIcon} alt="" />
                     </div>
-                    <h2 className='jumbotron-item-cont-header'>Private Connections</h2>
-                    <p className='jumbotron-item-subject'>Connect and control devices added to your gateway securely and privately using end to end connection.</p>
+                    <h2 className='jumbotron-item-cont-header'>1. Sign Up</h2>
+                    <p className='jumbotron-item-subject'>Gain access to our platform and fill out additional account creation information.</p>
                 </div>
             </div>
             <div className="jumbotron-container">
@@ -25,8 +25,8 @@ function Jumbotron() {
                     <div className='jumbotron-item-img-cont'>
                         <img className='jumbotron-item-img' src={SatelliteIcon} alt="" />
                     </div>
-                    <h2 className='jumbotron-item-cont-header'>Multiple Space Management</h2>
-                    <p className='jumbotron-item-subject'>Select from a list of smart buildings/spaces to control from our mobile app. Manage from our web app.</p>
+                    <h2 className='jumbotron-item-cont-header'>2. Select Plan</h2>
+                    <p className='jumbotron-item-subject'>Select plan and schedule to get equipment intalled by our tech team.</p>
                 </div>
             </div>
             <div className="jumbotron-container">
@@ -34,8 +34,8 @@ function Jumbotron() {
                     <div className='jumbotron-item-img-cont'>
                         <img className='jumbotron-item-img' src={MotherBoardIconNoOutline} alt="" />
                     </div>
-                    <h2 className='jumbotron-item-cont-header'>Uptime and Updates</h2>
-                    <p className='jumbotron-item-subject'>We ensure that connected gateway systems gets updated and maintain system uptime.</p>
+                    <h2 className='jumbotron-item-cont-header'>3. Manage Airbnb's</h2>
+                    <p className='jumbotron-item-subject'>Manage/setup smart airbnb & self-checkin credentials for guests.</p>
                 </div>
             </div>
         </div>
