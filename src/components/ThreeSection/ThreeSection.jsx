@@ -46,7 +46,7 @@ function ThreeSection() {
                         <ul className='three-section-ul'>
                           <li className='three-section-list'>
                             <div className='three-section-list-inner-div'>
-                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Securely Connects to telem management and control app.</p>
+                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Securely Connects with Telem management dashboard/mobile application.</p>
                             </div>
                           </li>
                           <li className='three-section-list'>
@@ -56,17 +56,17 @@ function ThreeSection() {
                           </li>
                           <li className='three-section-list'>
                             <div className='three-section-list-inner-div'>
-                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Gateway access the telem network for regular udpates.</p>
+                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Peridoically updates system by accessing the Telem network.</p>
                             </div>
                           </li>
                           <li className='three-section-list'>
                             <div className='three-section-list-inner-div'>
-                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Gateway reports potential downtime and errors to technicain to be analyzed fixed.</p>
+                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Error reporting to technical team to minimize downtime and errors .</p>
                             </div>
                           </li>
                           <li className='three-section-list'>
                             <div className='three-section-list-inner-div'>
-                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Add smart devices.</p>
+                              <img className='three-section-list-item' src={CheckIcon} alt="" srcset="" /> <p className='three-section-paragraph'>Manage smart devices.</p>
                             </div>
                           </li>
                         </ul>

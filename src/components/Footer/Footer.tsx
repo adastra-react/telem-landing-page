@@ -19,7 +19,7 @@ function Footer() {
                     <h2>Resources</h2>
                     <p>Telem partners</p>
                     <p>Documentation</p>
-                    <p>Support</p>
+                    <p>Service Health</p>
                 </div>
                 <div className="footer-top-section-container">
                     <h2>Legal</h2>
@@ -28,7 +28,7 @@ function Footer() {
                 </div>
                 <div className="footer-top-section-container">
                     <h2>Company</h2>
-                    <p>Social</p>
+                    <p>Blog</p>
                     <p>Contact Us</p>
                 </div>
             </div>
