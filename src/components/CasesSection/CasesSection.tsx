@@ -20,7 +20,7 @@ function CasesSection() {
                     <img className='card-icon' src={HouseIcon} alt=""/>
                   </div>
                   <div className="card-text-cont">
-                    <p className='card-text'>manage one or more Airbnb property from our dashboard.</p>
+                    <p className='card-text'>Manage one or more Airbnb properties from our dashboard.</p>
                   </div>
                   <div className="card-link-cont">
                     <a className='card-link' href="">Link</a>
@@ -31,7 +31,7 @@ function CasesSection() {
                     <img className='card-icon' src={KeyCardIcon} alt=""/>
                   </div>
                   <div className="card-text-cont">
-                    <p className='card-text'>Create fully managed self-checkin app solution for guests </p>
+                    <p className='card-text'>Create fully managed self-checkin solution for guests </p>
                   </div>
                   <div className="card-link-cont">
                     <a className='card-link' href="">Link</a>
