@@ -26,7 +26,7 @@ function Jumbotron() {
                         <img className='jumbotron-item-img' src={SatelliteIcon} alt="" />
                     </div>
                     <h2 className='jumbotron-item-cont-header'>2. Select Plan</h2>
-                    <p className='jumbotron-item-subject'>Select plan and schedule to get equipment intalled by our tech team.</p>
+                    <p className='jumbotron-item-subject'>Select plan and schedule to get equipment intalled by our technical team.</p>
                 </div>
             </div>
             <div className="jumbotron-container">
