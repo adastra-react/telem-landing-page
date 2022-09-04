@@ -37,7 +37,11 @@ function EarlyAccess() {
         </EarlyAccessContainerLeft>
         <EarlyAccessContainerRight>
           <section>
-            <img className="logo-img" src={Logo} />
+            <img
+              className="logo-img"
+              src={Logo}
+              onClick={() => navigate("/")}
+            />
             <p>Telem</p>
           </section>
         </EarlyAccessContainerRight>
@@ -93,12 +97,14 @@ const EarlyAccessContainerLeft = styled.div`
     font-size: 15px;
     line-height: 24px;
     padding: 12px 24px;
+    cursor: pointer;
   }
 
   > .input__wrap > .email__input {
     margin: 10px;
     font-weight: 700;
     width: 310px;
+    outline: none;
     border-radius: 12px;
     letter-spacing: -0.02em;
     border: 0px;
@@ -107,6 +113,7 @@ const EarlyAccessContainerLeft = styled.div`
     font-size: 15px;
     line-height: 24px;
     padding: 12px 24px;
+    cursor: pointer;
   }
   > .disclaimer {
     align-items: flex-end;
