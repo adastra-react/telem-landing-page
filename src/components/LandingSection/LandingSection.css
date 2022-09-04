@@ -29,8 +29,20 @@
 }
 
 .landing-section-main-image-cont{
-    height: 400px;
+    /* height: 400px; */
     /* width: 500px; */
+}
+
+.spline-wrapper{
+    position: relative;
+    height: 400px;
+    width: 400px;
+}
+
+.spline{
+    position: absolute;
+    right: 200px;
+    top: 90px;
 }
 
 .landing-section-main-image{
@@ -128,6 +140,7 @@
 
     .landing-page-tagline{
         width: auto;
+        position: relative;
     }
 
     .landing-section-main-text{

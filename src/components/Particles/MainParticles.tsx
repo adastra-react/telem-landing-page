@@ -66,8 +66,8 @@ function MainParticles() {
             color: "#fff",
             distance: 100,
             enable: true,
-            opacity: 0.1,
-            width: 2.3,
+            opacity: 0.04,
+            width: 1,
           },
           collisions: {
             enable: true,
