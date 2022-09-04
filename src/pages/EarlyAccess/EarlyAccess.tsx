@@ -1,7 +1,9 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import styles from "./EarlyAccess.module.css";
 
 function EarlyAccess() {
+  const navigate = useNavigate();
   return (
     <main className={styles.main}>
       <section>
@@ -9,7 +11,9 @@ function EarlyAccess() {
         <p>text</p>
         <div>
           <input type="text" />
-          <button type="submit">request early access</button>
+          <button type="submit" onClick={() => navigate("/Early-Access")}>
+            request early access
+          </button>
         </div>
         <div>
           <p>disclaimer</p>
