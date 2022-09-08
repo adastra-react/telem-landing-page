@@ -29,9 +29,9 @@ function EarlyAccess() {
           </div>
           <div className="disclaimer">
             <p>
-              By clicking "Request early access", you agree to or Terms of
-              Service and privacy Policy. We'll occasionally send you account
-              related emails.
+              By clicking "Request early access", you agree to or{" "}
+              <u>Terms of Service</u> and <u>Privacy Policy</u>. We'll
+              occasionally send you account related emails.
             </p>
           </div>
         </EarlyAccessContainerLeft>
@@ -58,13 +58,14 @@ const EarlyAccessContainerLeft = styled.div`
   background-color: #171717;
   width: 500px;
   height: 100vh;
+  align-items: left;
   flex-direction: column;
   justify-content: center;
 
   > .input__wrap {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: left;
     justify-content: space-around;
     align-items: center;
   }
@@ -72,7 +73,8 @@ const EarlyAccessContainerLeft = styled.div`
   h1 {
     font-size: 52px;
     margin-bottom: 100px;
-    margin-left: 60px;
+    margin-left: 70px;
+    align-items: left;
   }
 
   .telem__slogan {
@@ -81,8 +83,9 @@ const EarlyAccessContainerLeft = styled.div`
   }
 
   > .disclaimer {
-    align-items: flex-end;
+    align-items: left;
     margin-top: 69px;
+    justify-content: left;
   }
 
   > .input__wrap > button {
@@ -97,6 +100,8 @@ const EarlyAccessContainerLeft = styled.div`
     font-size: 15px;
     line-height: 24px;
     padding: 12px 24px;
+    align-items: left;
+    justify-content: left;
     cursor: pointer;
   }
 
@@ -113,25 +118,38 @@ const EarlyAccessContainerLeft = styled.div`
     font-size: 15px;
     line-height: 24px;
     padding: 12px 24px;
+    align-items: left;
     cursor: pointer;
   }
   > .disclaimer {
     align-items: flex-end;
     padding-top: 50px;
     margin: 50px;
+    margin-left: 70px;
+    align-items: left;
+    justify-content: center;
   }
 `;
 
 const EarlyAccessContainerRight = styled.div`
+  flex: 1;
+  align-self: stretch;
   display: flex;
+
+  > section {
+    flex: 1;
+    align-self: stretch;
+
+    width: 100%;
+  }
 
   > section > img {
     display: flex;
     margin: 25px;
+    cursor: pointer;
   }
 
   > section > p {
-    display: flex;
     margin-left: 20px;
     font-size: 24px;
     color: white;
