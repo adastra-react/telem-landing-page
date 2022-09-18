@@ -4,17 +4,19 @@ import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import Wrapper from "../../helpers/Wrapper";
 import Logo from "../../assets/images/SVG/logo-outline.svg";
+import MediaQuery, { useMediaQuery } from "react-responsive";
 
 function EarlyAccess() {
   const navigate = useNavigate();
+  const isPortrait = useMediaQuery({ query: "(orientation: portrait)" });
   return (
     <Wrapper>
       <Container>
         <EarlyAccessContainerLeft>
           <h1>
-            Request <br /> early access{" "}
+            Request <br />
+            early access{" "}
           </h1>
-
           <p className="telem__slogan">Data should be local-first.</p>
           <div className="input__wrap">
             <input
@@ -35,16 +37,20 @@ function EarlyAccess() {
             </p>
           </div>
         </EarlyAccessContainerLeft>
-        <EarlyAccessContainerRight>
-          <section>
-            <img
-              className="logo-img"
-              src={Logo}
-              onClick={() => navigate("/")}
-            />
-            <p>Telem</p>
-          </section>
-        </EarlyAccessContainerRight>
+        <MediaQuery minWidth={375}>
+          {!isPortrait && (
+            <EarlyAccessContainerRight>
+              <section>
+                <img
+                  className="logo-img"
+                  src={Logo}
+                  onClick={() => navigate("/")}
+                />
+                <p>Telem</p>
+              </section>
+            </EarlyAccessContainerRight>
+          )}
+        </MediaQuery>
       </Container>
     </Wrapper>
   );
@@ -74,18 +80,12 @@ const EarlyAccessContainerLeft = styled.div`
     font-size: 52px;
     margin-bottom: 100px;
     margin-left: 70px;
-    align-items: left;
+    align-items: center;
   }
 
   .telem__slogan {
     font-size: 18px;
     margin-left: 70px;
-  }
-
-  > .disclaimer {
-    align-items: left;
-    margin-top: 69px;
-    justify-content: left;
   }
 
   > .input__wrap > button {
