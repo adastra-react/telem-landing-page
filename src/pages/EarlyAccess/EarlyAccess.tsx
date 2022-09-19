@@ -8,49 +8,86 @@ import MediaQuery, { useMediaQuery } from "react-responsive";
 
 function EarlyAccess() {
   const navigate = useNavigate();
+  // const Mobile = ({ img }) => {
+  //   const isMobile = useMediaQuery({ maxWidth: 767 });
+  //   return isMobile ? img : null;
+  // };
   const isPortrait = useMediaQuery({ query: "(orientation: portrait)" });
+
   return (
     <Wrapper>
       <Container>
         <EarlyAccessContainerLeft>
-          <h1>
-            Request <br />
-            early access{" "}
-          </h1>
-          <p className="telem__slogan">Data should be local-first.</p>
-          <div className="input__wrap">
-            <input
-              className="email__input"
-              type="email"
-              placeholder="Your email..."
-              required
-            />
-            <button type="submit" onClick={() => navigate("/Early-Access")}>
-              Request early access
-            </button>
-          </div>
-          <div className="disclaimer">
-            <p>
-              By clicking "Request early access", you agree to or{" "}
-              <u>Terms of Service</u> and <u>Privacy Policy</u>. We'll
-              occasionally send you account related emails.
-            </p>
-          </div>
-        </EarlyAccessContainerLeft>
-        <MediaQuery minWidth={375}>
-          {!isPortrait && (
-            <EarlyAccessContainerRight>
-              <section>
-                <img
-                  className="logo-img"
-                  src={Logo}
-                  onClick={() => navigate("/")}
+          <EarlyAccessLeft>
+            <EarlyAccessLeftTop>
+              {isPortrait && (
+                <section>
+                  <img
+                    style={{ textAlign: "center" }}
+                    className="logo-img"
+                    src={Logo}
+                    onClick={() => navigate("/")}
+                  />
+                  <p>Telem</p>
+                </section>
+              )}
+
+              {!isPortrait && (
+                <h1>
+                  Request <br />
+                  early access{" "}
+                </h1>
+              )}
+              {isPortrait && (
+                <h1 style={{ textAlign: "center" }}>
+                  Request <br />
+                  early access{" "}
+                </h1>
+              )}
+
+              {isPortrait && (
+                <p style={{ textAlign: "center" }} className="telem__slogan">
+                  Data should be local-first.
+                </p>
+              )}
+              {!isPortrait && (
+                <p className="telem__slogan">Data should be local-first.</p>
+              )}
+              <div className="input__wrap">
+                <input
+                  className="email__input"
+                  type="email"
+                  placeholder="Your email..."
+                  required
                 />
-                <p>Telem</p>
-              </section>
-            </EarlyAccessContainerRight>
-          )}
-        </MediaQuery>
+                <button type="submit" onClick={() => navigate("/Early-Access")}>
+                  Request early access
+                </button>
+              </div>
+            </EarlyAccessLeftTop>
+
+            <div className="disclaimer">
+              <p>
+                By clicking "Request early access", you agree to or{" "}
+                <u>Terms of Service</u> and <u>Privacy Policy</u>. We'll
+                occasionally send you account related emails.
+              </p>
+            </div>
+          </EarlyAccessLeft>
+        </EarlyAccessContainerLeft>
+
+        {!isPortrait && (
+          <EarlyAccessContainerRight>
+            <section>
+              <img
+                className="logo-img"
+                src={Logo}
+                onClick={() => navigate("/")}
+              />
+              <p>Telem</p>
+            </section>
+          </EarlyAccessContainerRight>
+        )}
       </Container>
     </Wrapper>
   );
@@ -64,70 +101,90 @@ const EarlyAccessContainerLeft = styled.div`
   background-color: #171717;
   width: 500px;
   height: 100vh;
-  align-items: left;
-  flex-direction: column;
-  justify-content: center;
 
-  > .input__wrap {
+  .disclaimer {
+    display: block;
+    font-size: 14px;
+    padding-top: 50px;
+    width: 300px;
+
+    u {
+      :hover {
+        cursor: pointer;
+        text-decoration: none;
+      }
+    }
+  }
+`;
+
+const EarlyAccessLeft = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto;
+`;
+
+const EarlyAccessLeftTop = styled.div`
+  align-items: center;
+
+  > section {
     display: flex;
-    flex-direction: column;
-    align-items: left;
-    justify-content: space-around;
     align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 20px;
+    > p {
+      margin-left: 10px;
+    }
   }
 
   h1 {
     font-size: 52px;
+    align-items: left;
+    text-align: left;
     margin-bottom: 100px;
-    margin-left: 70px;
-    align-items: center;
+    margin: 47px 0px 47px 9px;
   }
 
   .telem__slogan {
     font-size: 18px;
-    margin-left: 70px;
-  }
+    line-height: 1.55;
 
-  > .input__wrap > button {
+    margin: 47px 0px 47px 10px;
+  }
+  > .input__wrap > .email__input {
     font-weight: 700;
-    width: 360px;
+    width: 272px;
+    border-radius: 12px;
+    display: block;
+    font-size: 15px;
+    line-height: 24px;
+    padding: 12px 24px;
+    transition: background-color 0.2s ease-out 0s;
+    margin: 10px;
+    outline: none;
+    letter-spacing: -0.02em;
+    border: 0px;
+    align-items: left;
+    cursor: pointer;
+  }
+  .input__wrap > button {
+    font-weight: 700;
+    width: 320px;
     border-radius: 12px;
     background-color: #35add8;
     letter-spacing: -0.02em;
     border: 0px;
-    transition: background-color 0.2s ease-out 0s;
-    display: inline-block;
+    display: block;
     font-size: 15px;
     line-height: 24px;
     padding: 12px 24px;
-    align-items: left;
-    justify-content: left;
-    cursor: pointer;
-  }
-
-  > .input__wrap > .email__input {
     margin: 10px;
-    font-weight: 700;
-    width: 310px;
-    outline: none;
-    border-radius: 12px;
-    letter-spacing: -0.02em;
-    border: 0px;
-    transition: background-color 0.2s ease-out 0s;
-    display: inline-block;
-    font-size: 15px;
-    line-height: 24px;
-    padding: 12px 24px;
-    align-items: left;
+    transition: 0.2s ease-out 0s;
     cursor: pointer;
-  }
-  > .disclaimer {
-    align-items: flex-end;
-    padding-top: 50px;
-    margin: 50px;
-    margin-left: 70px;
-    align-items: left;
-    justify-content: center;
+    :hover {
+      opacity: 0.8;
+    }
   }
 `;
 
