@@ -8,11 +8,10 @@ import MediaQuery, { useMediaQuery } from "react-responsive";
 
 function EarlyAccess() {
   const navigate = useNavigate();
-  // const Mobile = ({ img }) => {
-  //   const isMobile = useMediaQuery({ maxWidth: 767 });
-  //   return isMobile ? img : null;
-  // };
-  const isPortrait = useMediaQuery({ query: "(orientation: portrait)" });
+  const isPortrait = useMediaQuery({
+    query: "(orientation: portrait)",
+  });
+  const isTabletOrMobile = useMediaQuery({ maxWidth: 1224 });
 
   return (
     <Wrapper>
@@ -117,6 +116,10 @@ const EarlyAccessContainerLeft = styled.div`
   }
 `;
 
+const Container = styled.div`
+  display: flex;
+`;
+
 const EarlyAccessLeft = styled.div`
   display: flex;
   flex-direction: column;
@@ -211,8 +214,4 @@ const EarlyAccessContainerRight = styled.div`
     font-size: 24px;
     color: white;
   }
-`;
-
-const Container = styled.div`
-  display: flex;
 `;
