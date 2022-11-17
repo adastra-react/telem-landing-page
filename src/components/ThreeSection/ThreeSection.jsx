@@ -31,7 +31,7 @@ function ThreeSection() {
     <div className='three-section'>
         <section className="three-section-cont" >
             <div className='three-section-header-cont'>
-                <h2 className="three-section-header">Our Gateway</h2>
+                <h2 className="three-section-header">Mobile App</h2>
             </div>
             <div className="thee-section-model-cont">
                 <div className="three-section-model-1">
@@ -42,7 +42,7 @@ function ThreeSection() {
                         </div>
                     </div>
                     <div className="content-cont">
-                      <div className='three-section-paragraph-cont'>
+                      {/* <div className='three-section-paragraph-cont'>
                         <ul className='three-section-ul'>
                           <li className='three-section-list'>
                             <div className='three-section-list-inner-div'>
@@ -70,7 +70,7 @@ function ThreeSection() {
                             </div>
                           </li>
                         </ul>
-                      </div>
+                      </div> */}
                     </div>
                 </div>
                 <div className="three-section-model-2">

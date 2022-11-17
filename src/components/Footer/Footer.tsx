@@ -6,6 +6,11 @@ import GitHubLogo from '../../assets/images/SVG/github-logo.svg';
 import TwitterLogo from '../../assets/images/SVG/twitter-logo.svg';
 import InstagramLogo from '../../assets/images/SVG/instagram-logo.svg';
 import LinkedInLogo from '../../assets/images/SVG/linkedin-logo.svg';
+import styled from  'styled-components';
+
+const FooterBottom = styled.div`
+
+`
 
 function Footer() {
   return (
@@ -13,7 +18,7 @@ function Footer() {
         <div className='footer-container'>
             <div className="top-footer-section">
                 <div className="footer-top-section-container">
-                    <img className='footer-img' src={Blob} />
+                    <img className='footer-img' src={Logo} />
                 </div>
                 <div className="footer-top-section-container">
                     <h2>Resources</h2>
@@ -33,21 +38,11 @@ function Footer() {
                 </div>
             </div>
             <div className="bottom-footer-section">
-                <div className="footer-bottom-section-container footer-logo-container">
-                    <img className='footer-img-bottom' src={Logo} />
-                    <h1>telem</h1>
-                </div>
                 <div className="footer-bottom-section-container footer-icon-container">
                     <img src={GitHubLogo} alt="" />
                     <img src={TwitterLogo} alt="" />
                     <img src={LinkedInLogo} alt="" />
                     <img src={InstagramLogo} alt="" />
-                </div>
-                <div className="footer-bottom-section-container">
-
-                </div>
-                <div className="footer-bottom-section-container">
-
                 </div>
             </div>
         </div>

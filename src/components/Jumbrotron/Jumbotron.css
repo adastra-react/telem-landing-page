@@ -20,11 +20,14 @@
 .jumbotron-outter-cont{
     display: flex;
     justify-content: space-between;
-    width: 1303px;
+    align-items: center;
+    height: 270px;
+    width: 100%;
+    max-width: 1303px;
 }
 
 .jumbotron-item-img{
-    height: 64px;
+    height: 79px;
 }
 
 .jumbotron-container{ 
@@ -37,10 +40,17 @@
     height: 100px;
 }
 
+.jumbotron-item-cont{
+    height: 100px;
+    display: flex;
+    /* flex-direction: column; */
+    justify-content: space-between;
+}
+
 .jumbotron-item-cont-header{
     color: aliceblue;
     font-family: 'Graphik-web';
-    margin-bottom: 24px;
+    /* margin-bottom: 24px; */
 }
 
 .jumbotron-item-subject{
