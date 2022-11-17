@@ -80,6 +80,7 @@ const ImageSection = styled.div`
   /* > div{
     scroll-snap-align: start;
   } */
+  height: 80vh;
 
   @media(max-height: 1120px) {
     height: 100vh;
@@ -105,7 +106,7 @@ function ParallaxSections() {
   // const { ref: ImgRef3 } = useParallax({ speed: 50 });
   // const { ref: ImgRef4 } = useParallax({ speed: 30 });
   // const { ref: ImgRef5 } = useParallax({ speed: 50 });
-  const { red: ScrollPosition } = useRef(0);
+  // const { red: ScrollPosition } = useRef(0);
   
   const parallaxController = useParallaxController();
 
