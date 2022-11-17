@@ -8,7 +8,7 @@ const CaseSection = styled.section`
   display: grid;
   place-items: center;
   width: 100%;
-  margin-top: 200px;
+  /* margin-top: 200px; */
   /* background-color: red; */
   /* height: 30px; */
 

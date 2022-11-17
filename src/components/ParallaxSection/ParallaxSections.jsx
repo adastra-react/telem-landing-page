@@ -37,18 +37,19 @@ const InnerParallaxSectionContainer = styled.div`
     InnerParallaxSectionLeft
    */
   display: flex;
+  align-items: center;
   height: 100vh;
-  padding-top: 0px;
+  padding: 0px;
   width: 100%;
   top: 0; 
   /* transition: top 0.3s ease-in-out; */
   @media(max-height: 1120px) {
-    padding-top: 120px;
+    padding: 90px 0;
   }
 `
 
 const TextSection = styled.div`
-  height: 100%;
+  /* height: 100%; */
   width: 100%;
   overflow-wrap: break-word;
   padding-right: 70px;
@@ -74,23 +75,14 @@ const Text = styled.p`
 ////////////////////////////////////////////
 
 const ImageSection = styled.div`
- /* 
-    Note: The ImageSection needs to have a larger height value than
-    InnerParallaxSectionLeft
-   */
-  /* scroll-snap-type: y mandatory; */
   width: 100%;
-  /* height: 153vh; */
-  /* margin-top: 20px; */
-  /* background-color: green; */
   position: relative;
-
-  > div{
+  /* > div{
     scroll-snap-align: start;
-  }
+  } */
 
   @media(max-height: 1120px) {
-    height: 200vh;
+    height: 100vh;
   }
 `
 
@@ -108,11 +100,11 @@ const Image = styled.img`
 ////////////////////////////////////////////
 
 function ParallaxSections() {
-  const { ref: ImgRef1 } = useParallax({ speed: 40 });
-  const { ref: ImgRef2 } = useParallax({ speed: 10 });
-  const { ref: ImgRef3 } = useParallax({ speed: 50 });
-  const { ref: ImgRef4 } = useParallax({ speed: 30 });
-  const { ref: ImgRef5 } = useParallax({ speed: 50 });
+  // const { ref: ImgRef1 } = useParallax({ speed: 40 });
+  // const { ref: ImgRef2 } = useParallax({ speed: 10 });
+  // const { ref: ImgRef3 } = useParallax({ speed: 50 });
+  // const { ref: ImgRef4 } = useParallax({ speed: 30 });
+  // const { ref: ImgRef5 } = useParallax({ speed: 50 });
   const { red: ScrollPosition } = useRef(0);
   
   const parallaxController = useParallaxController();
@@ -148,20 +140,21 @@ function ParallaxSections() {
       <GlobalStyle />
         <InnerParallaxSection>
           <InnerParallaxSectionContainer>
-            <TextSection>
-              <Text
+            <TextSection className="text-section">
+              {/* <Text
                 marginBottom="200px"
                 size="40px"
                 font="Poppins Bold"
               >
                 01
-              </Text>
+              </Text> */}
               <Text
                 size="48px"
                 weight="700"
                 color="#fff"
                 marginBottom="30px"
                 font="Poppins Bold"
+                className="heading1"
               >
                 Mobile App
               </Text>
@@ -180,12 +173,12 @@ function ParallaxSections() {
               >
                 Securely connects with Telem management dashboard to easily manage devices
               </Text>
-              <Text 
+              {/* <Text 
                 size="27px"
                 font="Poppins Bold"
               >
                 IOS & ANDROID
-              </Text>
+              </Text> */}
             </TextSection>
             <ImageSection>
               <Image 
@@ -193,10 +186,10 @@ function ParallaxSections() {
                 right={"0px"}
                 top={"80px"}
                 zIndex={"1"}
-                ref={ImgRef1} 
+                // ref={ImgRef1} 
                 src={IphoneMockup1} 
                 alt="" 
-                onLoad={() => parallaxController.update()}
+                // onLoad={() => parallaxController.update()}
               />
 
               <Image 
@@ -204,10 +197,10 @@ function ParallaxSections() {
                 right={"280px"}
                 top={"130px"}
                 zIndex={"5"}
-                ref={ImgRef2} 
+                // ref={ImgRef2} 
                 src={IphoneMockup2} 
                 alt="" 
-                onLoad={() => parallaxController.update()}
+                // onLoad={() => parallaxController.update()}
               />
 
               <Image 
@@ -215,22 +208,22 @@ function ParallaxSections() {
                 right={"200px"}
                 top={"450px"}
                 zIndex={"10"}
-                ref={ImgRef3} 
+                // ref={ImgRef3} 
                 src={IphoneMockup3} 
                 alt="" 
-                onLoad={() => parallaxController.update()}
+                // onLoad={() => parallaxController.update()}
               />
             </ImageSection>
           </InnerParallaxSectionContainer>
           <InnerParallaxSectionContainer>
              <TextSection>
-              <Text
+              {/* <Text
                 marginBottom="200px"
                 size="40px"
                 font="Poppins Bold"
               >
                 02
-              </Text>
+              </Text> */}
               <Text
                 size="48px"
                 weight="700"
@@ -255,34 +248,34 @@ function ParallaxSections() {
               >
                 Telem management dashboard to easily manage all devices
               </Text>
-              <Text 
+              {/* <Text 
                 size="27px"
                 font="Poppins Bold"
               >
                 WEB
-              </Text>
+              </Text> */}
             </TextSection>
-            <ImageSection>
+            <ImageSection className="image-section">
               <Image 
                 width={"500px"}
                 right={"0px"}
-                top={"100px"}
+                top={"90px"}
                 zIndex={"10"}
-                ref={ImgRef4} 
+                // ref={ImgRef4} 
                 src={DashMock1} 
                 alt="" 
-                onLoad={() => parallaxController.update()}
+                // onLoad={() => parallaxController.update()}
               /> 
 
               <Image 
                 width={"700px"} 
-                right={"-290px"}
+                right={"-s50px"}
                 top={"300px"}
                 zIndex={"10"}
-                ref={ImgRef5} 
+                // ref={ImgRef5} 
                 src={DashMock2} 
                 alt="" 
-                onLoad={() => parallaxController.update()}
+                // onLoad={() => parallaxController.update()}
               />
             </ImageSection>
           </InnerParallaxSectionContainer>
