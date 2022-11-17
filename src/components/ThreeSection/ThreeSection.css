@@ -22,7 +22,7 @@
 }
 
 .three-section-header-cont{
-    text-align: center;
+    text-align: left;
     margin-bottom: 88px;
 }
 
@@ -30,12 +30,14 @@
     color: aliceblue;
     font-family: 'Graphik-web';
     font-size: 58px;
+    margin: 0;
+    
 }
 
 .thee-section-model-cont{
     display: flex;
     flex-direction: row;
-    justify-content: space-around;
+    justify-content: space-between;
     margin-bottom: 88px;
 }
 

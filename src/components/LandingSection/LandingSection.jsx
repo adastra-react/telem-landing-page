@@ -1,6 +1,6 @@
 import React, { Suspense } from 'react';
 import './LandingSection.css';
-import SmartCityImage from '../../assets/images/SVG/home-illlustration.svg'
+// import SmartCityImage from '../../assets/images/SVG/home-illlustration.svg'
 import SplineScene from '../../assets/Spline/scene.splinecode'
 
 // import Spline from '@splinetool/react-spline';
@@ -21,15 +21,15 @@ function LandingSection() {
               </div>
             </div>
           </div>
-          {/* <div className='landing-section-main-image-cont'>
-            <img className='landing-section-main-image' src={SmartCityImage} alt="" />
-          </div> */}
-          {/* <div className='spline-wrapper'> */}
-          <Suspense fallback={<div style={{ color: 'white' }}>Loading...</div>}>
-            <Spline className='spline' scene={SplineScene} />
-          </Suspense>
-            
-          {/* </div> */}
+          <div className='spline-wrapper' >
+            <Suspense fallback={<div style={{ color: 'white' }}>Loading...</div>}>
+              <Spline
+              className='spline' 
+              scene={SplineScene} 
+              onLoad={() => console.log('Spline loaded')}
+              />
+            </Suspense>
+          </div>
         </div>
       </section>
     </div>

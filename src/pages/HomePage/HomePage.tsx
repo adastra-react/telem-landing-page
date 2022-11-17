@@ -7,6 +7,7 @@ import MainParticles from '../../components/Particles/MainParticles';
 import ThreeSection from '../../components/ThreeSection/ThreeSection';
 import CasesSection from '../../components/CasesSection/CasesSection';
 import Footer from '../../components/Footer/Footer';
+import ParallaxSections from '../../components/ParallaxSection/ParallaxSections';
 
 function HomePage() {
   return (
@@ -14,7 +15,8 @@ function HomePage() {
       <Header />
       <LandingSection />
       <Jumbotron />
-      <ThreeSection/>
+      {/* <ThreeSection/> */}
+      <ParallaxSections />
       <CasesSection />
       <Footer/>
       <MainParticles />

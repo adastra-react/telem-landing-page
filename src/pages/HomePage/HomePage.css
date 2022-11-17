@@ -4,6 +4,12 @@
 
 .home-page{
     /* margin-bottom: 100px; */
+    overflow-x: hidden;
+    /* disable scrollbar */
+
     z-index: 10;
 }
 
+.home-page::-webkit-scrollbar {
+  display: none;
+}
