@@ -53,12 +53,14 @@ function Jumbotron() {
                             font='Poppins Medium'
                             color='#fff'
                             fontWeight='600'
+                            marginBottom='30px'
                         >
                             1. Sign Up
                         </Text>
                         <Text 
-                            size='14px'
+                            size='17px'
                             font='Poppins Regular'
+                            color='#fff'
                         >
                             Create an account and gain access to our platform
                         </Text>
@@ -74,11 +76,12 @@ function Jumbotron() {
                             font='Poppins Medium'
                             color='#fff'
                             fontWeight='600'
+                            marginBottom='30px'
                         >
                             2. Sign Up
                         </Text>
                         <Text 
-                            size='14px'
+                            size='17px'
                             font='Poppins Regular'
                         >
                                 Select the plan right for you and schedule equipment installation by our technical team
@@ -95,11 +98,12 @@ function Jumbotron() {
                         font='Poppins Medium'
                         color='#fff'
                         fontWeight='600'
+                        marginBottom='30px'
                     >
                         3. Sign Up
                     </Text>
                     <Text 
-                        size='14px'
+                        size='17px'
                         font='Poppins Regular'
                     >
                         You’re all set! Manage/setup smart airbnb and self-checkin credentials for guests

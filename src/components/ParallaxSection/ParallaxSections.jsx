@@ -22,8 +22,8 @@ const InnerParallaxSection = styled.div`
     /* align-items: center; */
     /* background-color: #F5F5F5; */
     /* height: 179vh; */
-    margin: 0;
-    padding: 0;
+    /* padding: 100px 0 0px 0; */
+    /* padding: 0; */
     width: 100%;
     max-width: 1303px;
 `;
@@ -37,22 +37,25 @@ const InnerParallaxSectionContainer = styled.div`
     InnerParallaxSectionLeft
    */
   display: flex;
-  align-items: center;
-  height: 100vh;
+  margin-bottom: ${props => props.marginBottom};
+  /* align-items: center; */
+  height: ${props => props.height};
   padding: 0px;
   width: 100%;
   top: 0; 
   /* transition: top 0.3s ease-in-out; */
   @media(max-height: 1120px) {
-    padding: 90px 0;
+    /* padding: 90px 0; */
   }
 `
 
 const TextSection = styled.div`
-  /* height: 100%; */
+  /* display: flex;
+  flex-direction: column;
+  justify-content: space-between; */
   width: 100%;
   overflow-wrap: break-word;
-  padding-right: 70px;
+  padding-right: 120px;
   /* border-bottom: 1px solid black; */
   /* background-color: blue; */
 `;
@@ -62,6 +65,7 @@ const Text = styled.p`
   font-weight: ${props => props.weight || '400'};
   color: ${props => props.color || '#fff'};
   font-family: ${props => props.font || 'Poppins'};
+  margin-top: ${props => props.marginTop || '0px'};
   margin-bottom: ${props => props.marginBottom || '0px'};
   letter-spacing: ${props => props.letterSpacing || '0px'};
 `
@@ -80,17 +84,20 @@ const ImageSection = styled.div`
   /* > div{
     scroll-snap-align: start;
   } */
-  height: 80vh;
+
+  height: 100%;
 
   @media(max-height: 1120px) {
-    height: 100vh;
+    /* height: 100vh; */
   }
 `
 
 const Image = styled.img`
-  width: ${props => props.width || '100%'};
-  top: ${props => props.top || '0'};
-  right: ${props => props.right || '0'};
+  width: ${props => props.width};
+  left: ${props => props.left};
+  right: ${props => props.right};
+  top: ${props => props.top};
+  bottom: ${props => props.bottom};
   z-index: ${props => props.zIndex || '0'};
   position: absolute;
   margin: 0;
@@ -111,44 +118,16 @@ function ParallaxSections() {
   const parallaxController = useParallaxController();
 
   const [replay, setReplay] = useState(true);
-  // Placeholder text data, as if from API
-  const placeholderText = [
-    { type: "heading1", text: "Framer Motion" },
-    {
-      type: "heading2",
-      text: "Animating responsive text!"
-    }
-  ];
-
-  const container = {
-    visible: {
-      transition: {
-        staggerChildren: 0.025
-      }
-    }
-  };
-
-  // Quick and dirt for the example
-  const handleReplay = () => {
-    setReplay(!replay);
-    setTimeout(() => {
-      setReplay(true);
-    }, 600);
-  };
 
   return (
     <ParallaxSection>
       <GlobalStyle />
         <InnerParallaxSection>
-          <InnerParallaxSectionContainer>
+          <InnerParallaxSectionContainer 
+            height="800px"
+            marginBottom={"200px"}
+           >
             <TextSection className="text-section">
-              {/* <Text
-                marginBottom="200px"
-                size="40px"
-                font="Poppins Bold"
-              >
-                01
-              </Text> */}
               <Text
                 size="48px"
                 weight="700"
@@ -168,63 +147,38 @@ function ParallaxSections() {
                 Telem mobile app<span style={{margin:"0 7px"}} > • </span>Multi space access
               </Text>
               <Text
-                size="20px"
+                size="16px"
                 font="Poppins Regular"
-                marginBottom="230px"
+                // marginBottom="230px"
               >
-                Securely connects with Telem management dashboard to easily manage devices
+                Securely connects with Telem management dashboard to easily manage devices.
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum atque eos sequi dolor expedita quibusdam voluptates, vitae accusamus necessitatibus delectus! Cumque ullam, tenetur rerum porro corrupti placeat adipisci soluta neque voluptate maiores ab, fuga molestias dolores aperiam praesentium, temporibus iusto!
               </Text>
-              {/* <Text 
-                size="27px"
-                font="Poppins Bold"
-              >
-                IOS & ANDROID
-              </Text> */}
             </TextSection>
             <ImageSection>
               <Image 
-                width={"350px"} 
+                width={"336px"} 
+                top={"10px"}
                 right={"0px"}
-                top={"80px"}
                 zIndex={"1"}
-                // ref={ImgRef1} 
                 src={IphoneMockup1} 
                 alt="" 
-                // onLoad={() => parallaxController.update()}
               />
-
               <Image 
-                width={"330px"} 
-                right={"280px"}
-                top={"130px"}
-                zIndex={"5"}
-                // ref={ImgRef2} 
-                src={IphoneMockup2} 
-                alt="" 
-                // onLoad={() => parallaxController.update()}
-              />
-
-              <Image 
-                width={"270px"} 
-                right={"200px"}
-                top={"450px"}
+                width={"336px"} 
+                left={"0px"}
+                bottom={"0"}
                 zIndex={"10"}
-                // ref={ImgRef3} 
                 src={IphoneMockup3} 
-                alt="" 
-                // onLoad={() => parallaxController.update()}
+                alt=""
               />
             </ImageSection>
           </InnerParallaxSectionContainer>
-          <InnerParallaxSectionContainer>
+          <InnerParallaxSectionContainer
+            height="640px"
+            marginBottom={"200px"} 
+          >
              <TextSection>
-              {/* <Text
-                marginBottom="200px"
-                size="40px"
-                font="Poppins Bold"
-              >
-                02
-              </Text> */}
               <Text
                 size="48px"
                 weight="700"
@@ -243,40 +197,34 @@ function ParallaxSections() {
                 Telem web dashboard<span style={{margin:"0 7px"}} > • </span>Multi space monitoring
               </Text>
               <Text
-                size="20px"
+                size="16px"
                 font="Poppins Regular"
                 marginBottom="230px"
               >
-                Telem management dashboard to easily manage all devices
+                Telem management dashboard to easily manage all devices.
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Deleniti ex, iure quaerat rerum dolores, 
+                vero iusto ad soluta aspernatur magnam hic? Fugiat consectetur voluptas aperiam architecto delectus
+                 quidem id aliquid, expedita, omnis magni sit assumenda unde
+                 voluptatem, ratione officiis? Provident.
               </Text>
-              {/* <Text 
-                size="27px"
-                font="Poppins Bold"
-              >
-                WEB
-              </Text> */}
             </TextSection>
             <ImageSection className="image-section">
               <Image 
-                width={"500px"}
-                right={"0px"}
-                top={"90px"}
+                width={"550px"}
+                left={"0px"}
+                bottom={"0px"}
                 zIndex={"10"}
-                // ref={ImgRef4} 
                 src={DashMock1} 
                 alt="" 
-                // onLoad={() => parallaxController.update()}
               /> 
 
               <Image 
-                width={"700px"} 
-                right={"-s50px"}
-                top={"300px"}
-                zIndex={"10"}
-                // ref={ImgRef5} 
+                width={"500px"} 
+                top={"0px"}
+                right={"0px"}
+                zIndex={"1"}
                 src={DashMock2} 
                 alt="" 
-                // onLoad={() => parallaxController.update()}
               />
             </ImageSection>
           </InnerParallaxSectionContainer>

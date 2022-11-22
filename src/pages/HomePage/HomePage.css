@@ -3,10 +3,6 @@
 }
 
 .home-page{
-    /* margin-bottom: 100px; */
-    overflow-x: hidden;
-    /* disable scrollbar */
-
     z-index: 10;
 }
 
