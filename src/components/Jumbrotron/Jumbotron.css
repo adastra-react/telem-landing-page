@@ -9,12 +9,13 @@
 }
 
 .jumbotron{
-    height: 380px;
-    padding: 60px 0;
+    height: 180px;
+    padding: 40px 0;
     display: flex;
     flex-direction: row;
+    align-items: center;
     justify-content: space-around;
-    /* margin: 0 300px; */
+    margin: 70px 0 100px 0;
 }
 
 .jumbotron-outter-cont{
