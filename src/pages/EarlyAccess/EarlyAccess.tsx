@@ -19,18 +19,16 @@ function EarlyAccess() {
         <EarlyAccessContainerLeft>
           <EarlyAccessLeft>
             <EarlyAccessLeftTop>
-              {isPortrait && (
+           
                 <section>
                   <img
                     style={{ textAlign: "center" }}
-                    className="logo-img"
+                    className="logo-img top-img"
                     src={Logo}
                     onClick={() => navigate("/")}
                   />
-                  <p>Telem</p>
                 </section>
-              )}
-
+            
               {!isPortrait && (
                 <h1>
                   Request <br />
@@ -77,13 +75,12 @@ function EarlyAccess() {
 
         {!isPortrait && (
           <EarlyAccessContainerRight>
-            <section>
+            <section       className="logo-img-large-container">
               <img
-                className="logo-img"
+                className="logo-img-large"
                 src={Logo}
                 onClick={() => navigate("/")}
               />
-              <p>Telem</p>
             </section>
           </EarlyAccessContainerRight>
         )}
@@ -114,6 +111,11 @@ const EarlyAccessContainerLeft = styled.div`
       }
     }
   }
+
+  @media (max-width: 900px) {
+    width: 100%;
+  }
+  
 `;
 
 const Container = styled.div`
@@ -192,6 +194,7 @@ const EarlyAccessLeftTop = styled.div`
 `;
 
 const EarlyAccessContainerRight = styled.div`
+
   flex: 1;
   align-self: stretch;
   display: flex;
@@ -214,4 +217,9 @@ const EarlyAccessContainerRight = styled.div`
     font-size: 24px;
     color: white;
   }
+  @media (max-width: 900px) {
+    display: none;
+  }
+  
+
 `;
