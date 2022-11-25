@@ -121,7 +121,6 @@ function EarlyAccess() {
               <img
                 className="logo-img-large"
                 src={Logo}
-                onClick={() => navigate("/")}
               />
             </section>
           </EarlyAccessContainerRight>
