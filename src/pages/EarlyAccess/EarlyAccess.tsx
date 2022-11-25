@@ -34,7 +34,7 @@ function EarlyAccess() {
                   onClick={() => navigate("/")}
                 />
               </section>
-
+              <div className="early_access_container">
               {!isPortrait && (
                 <h1>
                   Request <br />
@@ -56,7 +56,8 @@ function EarlyAccess() {
               {!isPortrait && (
                 <p className="telem__slogan">Data should be local-first.</p>
               )}
-              <div className="swiper_container">
+ 
+             <div className="swiper_container">
                 <Swiper
                   spaceBetween={50}
                   slidesPerView={1}
@@ -101,8 +102,8 @@ function EarlyAccess() {
                     </div>
                   </SwiperSlide>
                 </Swiper>
-              </div>
-              <span>
+         
+         
                 <div className="disclaimer">
                   <p>
                     By clicking "Request early access", you agree to or{" "}
@@ -110,7 +111,8 @@ function EarlyAccess() {
                     occasionally send you account related emails.
                   </p>
                 </div>
-              </span>
+                </div>
+             </div>
             </EarlyAccessLeftTop>
           </EarlyAccessLeft>
         </EarlyAccessContainerLeft>
