@@ -1,17 +1,81 @@
-import React from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import styled from "styled-components";
 import Wrapper from "../../helpers/Wrapper";
 import Logo from "../../assets/images/SVG/logo-outline.svg";
 import MediaQuery, { useMediaQuery } from "react-responsive";
+import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
+import "swiper/css";
+import { SwiperButtonNext } from "../../components/button/SwiperButton";
+import axios from "axios";
 
 function EarlyAccess() {
+  const [email, setEmail] = useState("");
+  const [emailValid, setEmailValid] = useState(false);
+  const [name, setName] = useState("");
+  const [nameValid, setNameValid] = useState(false);
+  const [phone, setPhone] = useState("");
+  const [phoneValid, setPhoneValid] = useState(false);
   const navigate = useNavigate();
   const isPortrait = useMediaQuery({
     query: "(orientation: portrait)",
   });
   const isTabletOrMobile = useMediaQuery({ maxWidth: 1224 });
+  const swiper = useSwiper();
+
+  function validateEmailInterceptor(e: any) {
+    setEmail(e.target.value);
+    var filter =
+      /^\s*[\w\-\+_]+(\.[\w\-\+_]+)*\@[\w\-\+_]+\.[\w\-\+_]+(\.[\w\-\+_]+)*\s*$/;
+    let pass = String(e.target.value).search(filter) != -1;
+    if (pass) {
+      setEmailValid(true);
+      return true;
+    } else {
+      setEmailValid(false);
+      return false;
+    }
+  }
+  function validateNameInterceptor(e: any) {
+    setName(e.target.value);
+
+    if (e.target.value.length > 3) {
+      setNameValid(true);
+      return true;
+    } else {
+      setNameValid(false);
+      return false;
+    }
+  }
+  function validatePhone(e: any) {
+    setPhone(e.target.value);
+    if (String(e.target.value).length == 10) {
+      setPhoneValid(true);
+    } else {
+      setPhoneValid(false);
+      return false;
+    }
+  }
+
+  function submit() {
+    if (emailValid && nameValid && phoneValid) {
+      axios
+        .post("https://submit-form.com/iapMVxvl", {
+          email,
+          name,
+          phone,
+        })
+        .then(function (response) {
+          navigate("/success");
+        })
+        .catch(function (response) {
+          alert("Form not submitted. Please check internet connection.");
+        });
+    } else if (!phoneValid) {
+      alert("10 digit dialing");
+    }
+  }
 
   return (
     <Wrapper>
@@ -19,68 +83,136 @@ function EarlyAccess() {
         <EarlyAccessContainerLeft>
           <EarlyAccessLeft>
             <EarlyAccessLeftTop>
-           
-                <section>
-                  <img
-                    style={{ textAlign: "center" }}
-                    className="logo-img top-img"
-                    src={Logo}
-                    onClick={() => navigate("/")}
-                  />
-                </section>
-            
-              {!isPortrait && (
-                <h1>
-                  Request <br />
-                  early access{" "}
-                </h1>
-              )}
-              {isPortrait && (
-                <h1 style={{ textAlign: "center" }}>
-                  Request <br />
-                  early access{" "}
-                </h1>
-              )}
-
-              {isPortrait && (
-                <p style={{ textAlign: "center" }} className="telem__slogan">
-                  Data should be local-first.
-                </p>
-              )}
-              {!isPortrait && (
-                <p className="telem__slogan">Data should be local-first.</p>
-              )}
-              <div className="input__wrap">
-                <input
-                  className="email__input"
-                  type="email"
-                  placeholder="Your email..."
-                  required
+              <section>
+                <img
+                  style={{ textAlign: "center" }}
+                  className="logo-img top-img"
+                  src={Logo}
+                  onClick={() => navigate("/")}
                 />
-                <button type="submit" onClick={() => navigate("/Early-Access")}>
-                  Request early access
-                </button>
+              </section>
+              <div className="early_access_container">
+                {!isPortrait && (
+                  <h1>
+                    Request <br />
+                    early access{" "}
+                  </h1>
+                )}
+                {isPortrait && (
+                  <h1 style={{ textAlign: "center" }}>
+                    Request <br />
+                    early access{" "}
+                  </h1>
+                )}
+
+                {isPortrait && (
+                  <p style={{ textAlign: "center" }} className="telem__slogan">
+                    Data should be local-first.
+                  </p>
+                )}
+                {!isPortrait && (
+                  <p className="telem__slogan">Data should be local-first.</p>
+                )}
+
+                <div className="swiper_container">
+                  <Swiper
+                    spaceBetween={50}
+                    slidesPerView={1}
+                    onSlideChange={() => console.log("slide change")}
+                    onSwiper={(swiper) => console.log(swiper)}
+                    allowTouchMove={false}
+                  >
+                    <SwiperSlide>
+                      {" "}
+                      <div className="input__wrap">
+                        <input
+                          className="email__input"
+                          type="email"
+                          placeholder="Your email..."
+                          onChange={(e) => {
+                            validateEmailInterceptor(e);
+                          }}
+                          required
+                        />
+
+                        {emailValid ? (
+                          <SwiperButtonNext text="Request Early Access" />
+                        ) : (
+                          <button
+                            onClick={() => {
+                              alert("Valid Email Required");
+                            }}
+                          >
+                            Request Early Access
+                          </button>
+                        )}
+                      </div>
+                    </SwiperSlide>
+                    <SwiperSlide>
+                      {" "}
+                      <div className="input__wrap">
+                        <input
+                          className="email__input"
+                          type="text"
+                          placeholder="Your Full Name..."
+                          onChange={(e) => {
+                            validateNameInterceptor(e);
+                          }}
+                          required
+                        />
+                        {nameValid ? (
+                          <SwiperButtonNext text="Next" />
+                        ) : (
+                          <button
+                            onClick={() => {
+                              alert("Full Name Required");
+                            }}
+                          >
+                            Next
+                          </button>
+                        )}
+                      </div>
+                    </SwiperSlide>
+                    <SwiperSlide>
+                      {" "}
+                      <div className="input__wrap">
+                        <input
+                          className="email__input"
+                          type="number"
+                          placeholder="Your Phone Number..."
+                          onChange={(e) => {
+                            validatePhone(e);
+                          }}
+                          required
+                        />
+                        <button
+                          onClick={() => {
+                            submit();
+                          }}
+                        >
+                          Submit
+                        </button>
+                      </div>
+                    </SwiperSlide>
+                  </Swiper>
+
+                  <div className="disclaimer">
+                    <p>
+                      By clicking "Request early access", you agree to or{" "}
+                      <u>Terms of Service</u> and <u>Privacy Policy</u>. We'll
+                      occasionally send you account related emails.
+                    </p>
+                  </div>
+                </div>
               </div>
             </EarlyAccessLeftTop>
-
-            <div className="disclaimer">
-              <p>
-                By clicking "Request early access", you agree to or{" "}
-                <u>Terms of Service</u> and <u>Privacy Policy</u>. We'll
-                occasionally send you account related emails.
-              </p>
-            </div>
           </EarlyAccessLeft>
         </EarlyAccessContainerLeft>
 
         {!isPortrait && (
           <EarlyAccessContainerRight>
-            <section       className="logo-img-large-container">
-              <img
-                className="logo-img-large"
-                src={Logo}
-                onClick={() => navigate("/")}
-              />
+            <section className="logo-img-large-container">
+              <img className="logo-img-large" src={Logo} />
             </section>
           </EarlyAccessContainerRight>
         )}
@@ -115,7 +247,6 @@ const EarlyAccessContainerLeft = styled.div`
   @media (max-width: 900px) {
     width: 100%;
   }
-  
 `;
 
 const Container = styled.div`
@@ -157,7 +288,7 @@ const EarlyAccessLeftTop = styled.div`
 
     margin: 47px 0px 47px 10px;
   }
-  > .input__wrap > .email__input {
+  .email__input {
     font-weight: 700;
     width: 272px;
     border-radius: 12px;
@@ -194,7 +325,6 @@ const EarlyAccessLeftTop = styled.div`
 `;
 
 const EarlyAccessContainerRight = styled.div`
-
   flex: 1;
   align-self: stretch;
   display: flex;
@@ -220,6 +350,4 @@ const EarlyAccessContainerRight = styled.div`
   @media (max-width: 900px) {
     display: none;
   }
-  
-
 `;
