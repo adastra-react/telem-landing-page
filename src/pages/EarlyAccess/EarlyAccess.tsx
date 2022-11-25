@@ -8,6 +8,7 @@ import MediaQuery, { useMediaQuery } from "react-responsive";
 import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
 import "swiper/css";
 import { SwiperButtonNext } from "../../components/button/SwiperButton";
+import axios from "axios";
 
 function EarlyAccess() {
   const [email, setEmail] = useState("");
@@ -59,7 +60,18 @@ function EarlyAccess() {
 
   function submit() {
     if (emailValid && nameValid && phoneValid) {
-      console.log(submit);
+      axios
+        .post("https://submit-form.com/1Cw3kFYW", {
+          email,
+          name,
+          phone,
+        })
+        .then(function (response) {
+          navigate("/success");
+        })
+        .catch(function (response) {
+          alert("Form not submitted. Please check internet connection.");
+        });
     } else if (!phoneValid) {
       alert("10 digit dialing");
     }

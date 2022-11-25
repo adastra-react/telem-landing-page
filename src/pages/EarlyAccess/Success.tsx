@@ -1,0 +1,189 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+import styled from "styled-components";
+import Wrapper from "../../helpers/Wrapper";
+import Logo from "../../assets/images/SVG/logo-outline.svg";
+import MediaQuery, { useMediaQuery } from "react-responsive";
+import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
+import "swiper/css";
+import { SwiperButtonNext } from "../../components/button/SwiperButton";
+import axios from "axios";
+
+function Success() {
+  const navigate = useNavigate();
+  const isPortrait = useMediaQuery({
+    query: "(orientation: portrait)",
+  });
+
+  return (
+    <Wrapper>
+      <Container>
+        <EarlyAccessContainerLeft>
+          <EarlyAccessLeft>
+            <EarlyAccessLeftTop>
+              <section>
+                <img
+                  style={{ textAlign: "center" }}
+                  className="logo-img top-img"
+                  src={Logo}
+                  onClick={() => navigate("/")}
+                />
+              </section>
+              <div className="early_access_container">
+                {!isPortrait && <h1>Successfully Submitted!</h1>}
+                {isPortrait && (
+                  <h1 style={{ textAlign: "center" }}>
+                    Successfully Submitted!
+                  </h1>
+                )}
+                <div className="input__wrap">
+                  <button onClick={() => navigate("/")}>Back To Home</button>
+                </div>
+              </div>
+            </EarlyAccessLeftTop>
+          </EarlyAccessLeft>
+        </EarlyAccessContainerLeft>
+
+        {!isPortrait && (
+          <EarlyAccessContainerRight>
+            <section className="logo-img-large-container">
+              <img className="logo-img-large" src={Logo} />
+            </section>
+          </EarlyAccessContainerRight>
+        )}
+      </Container>
+    </Wrapper>
+  );
+}
+
+export default Success;
+
+const EarlyAccessContainerLeft = styled.div`
+  display: flex;
+  color: white;
+  background-color: #171717;
+  width: 500px;
+  height: 100vh;
+
+  .disclaimer {
+    display: block;
+    font-size: 14px;
+    padding-top: 50px;
+    width: 300px;
+
+    u {
+      :hover {
+        cursor: pointer;
+        text-decoration: none;
+      }
+    }
+  }
+
+  @media (max-width: 900px) {
+    width: 100%;
+  }
+`;
+
+const Container = styled.div`
+  display: flex;
+`;
+
+const EarlyAccessLeft = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto;
+`;
+
+const EarlyAccessLeftTop = styled.div`
+  align-items: center;
+
+  > section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 20px;
+    > p {
+      margin-left: 10px;
+    }
+  }
+
+  h1 {
+    font-size: 52px;
+    align-items: left;
+    text-align: left;
+    margin-bottom: 100px;
+    margin: 47px 0px 47px 9px;
+  }
+
+  .telem__slogan {
+    font-size: 18px;
+    line-height: 1.55;
+
+    margin: 47px 0px 47px 10px;
+  }
+  .email__input {
+    font-weight: 700;
+    width: 272px;
+    border-radius: 12px;
+    display: block;
+    font-size: 15px;
+    line-height: 24px;
+    padding: 12px 24px;
+    transition: background-color 0.2s ease-out 0s;
+    margin: 10px;
+    outline: none;
+    letter-spacing: -0.02em;
+    border: 0px;
+    align-items: left;
+    cursor: pointer;
+  }
+  .input__wrap > button {
+    font-weight: 700;
+    width: 320px;
+    border-radius: 12px;
+    background-color: #35add8;
+    letter-spacing: -0.02em;
+    border: 0px;
+    display: block;
+    font-size: 15px;
+    line-height: 24px;
+    padding: 12px 24px;
+    margin: 10px;
+    transition: 0.2s ease-out 0s;
+    cursor: pointer;
+    :hover {
+      opacity: 0.8;
+    }
+  }
+`;
+
+const EarlyAccessContainerRight = styled.div`
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+
+  > section {
+    flex: 1;
+    align-self: stretch;
+
+    width: 100%;
+  }
+
+  > section > img {
+    display: flex;
+    margin: 25px;
+    cursor: pointer;
+  }
+
+  > section > p {
+    margin-left: 20px;
+    font-size: 24px;
+    color: white;
+  }
+  @media (max-width: 900px) {
+    display: none;
+  }
+`;
