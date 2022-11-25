@@ -5,6 +5,13 @@ import styled from "styled-components";
 import Wrapper from "../../helpers/Wrapper";
 import Logo from "../../assets/images/SVG/logo-outline.svg";
 import MediaQuery, { useMediaQuery } from "react-responsive";
+import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
+
+import "swiper/css";
+const SwiperButtonNext = ({}) => {
+  const swiper = useSwiper();
+  return <button onClick={() => swiper.slideNext()}>hhh</button>;
+};
 
 function EarlyAccess() {
   const navigate = useNavigate();
@@ -12,23 +19,22 @@ function EarlyAccess() {
     query: "(orientation: portrait)",
   });
   const isTabletOrMobile = useMediaQuery({ maxWidth: 1224 });
-
+  const swiper = useSwiper();
   return (
     <Wrapper>
       <Container>
         <EarlyAccessContainerLeft>
           <EarlyAccessLeft>
             <EarlyAccessLeftTop>
-           
-                <section>
-                  <img
-                    style={{ textAlign: "center" }}
-                    className="logo-img top-img"
-                    src={Logo}
-                    onClick={() => navigate("/")}
-                  />
-                </section>
-            
+              <section>
+                <img
+                  style={{ textAlign: "center" }}
+                  className="logo-img top-img"
+                  src={Logo}
+                  onClick={() => navigate("/")}
+                />
+              </section>
+
               {!isPortrait && (
                 <h1>
                   Request <br />
@@ -50,32 +56,68 @@ function EarlyAccess() {
               {!isPortrait && (
                 <p className="telem__slogan">Data should be local-first.</p>
               )}
-              <div className="input__wrap">
-                <input
-                  className="email__input"
-                  type="email"
-                  placeholder="Your email..."
-                  required
-                />
-                <button type="submit" onClick={() => navigate("/Early-Access")}>
-                  Request early access
-                </button>
+              <div className="swiper_container">
+                <Swiper
+                  spaceBetween={50}
+                  slidesPerView={1}
+                  onSlideChange={() => console.log("slide change")}
+                  onSwiper={(swiper) => console.log(swiper)}
+                  preventInteractionOnTransition={true}
+                >
+                  <SwiperSlide>
+                    {" "}
+                    <div className="input__wrap">
+                      <input
+                        className="email__input"
+                        type="email"
+                        placeholder="Your email..."
+                        required
+                      />
+                      <SwiperButtonNext />
+                    </div>
+                  </SwiperSlide>
+                  <SwiperSlide>
+                    {" "}
+                    <div className="input__wrap">
+                      <input
+                        className="email__input"
+                        type="email"
+                        placeholder="Your email..."
+                        required
+                      />
+                      <SwiperButtonNext />
+                    </div>
+                  </SwiperSlide>
+                  <SwiperSlide>
+                    {" "}
+                    <div className="input__wrap">
+                      <input
+                        className="email__input"
+                        type="email"
+                        placeholder="Your email..."
+                        required
+                      />
+                      <SwiperButtonNext />
+                    </div>
+                  </SwiperSlide>
+                </Swiper>
               </div>
+              <span>
+                <div className="disclaimer">
+                  <p>
+                    By clicking "Request early access", you agree to or{" "}
+                    <u>Terms of Service</u> and <u>Privacy Policy</u>. We'll
+                    occasionally send you account related emails.
+                  </p>
+                </div>
+              </span>
             </EarlyAccessLeftTop>
-
-            <div className="disclaimer">
-              <p>
-                By clicking "Request early access", you agree to or{" "}
-                <u>Terms of Service</u> and <u>Privacy Policy</u>. We'll
-                occasionally send you account related emails.
-              </p>
-            </div>
           </EarlyAccessLeft>
         </EarlyAccessContainerLeft>
 
         {!isPortrait && (
           <EarlyAccessContainerRight>
-            <section       className="logo-img-large-container">
+            <section className="logo-img-large-container">
               <img
                 className="logo-img-large"
                 src={Logo}
@@ -115,7 +157,6 @@ const EarlyAccessContainerLeft = styled.div`
   @media (max-width: 900px) {
     width: 100%;
   }
-  
 `;
 
 const Container = styled.div`
@@ -157,7 +198,7 @@ const EarlyAccessLeftTop = styled.div`
 
     margin: 47px 0px 47px 10px;
   }
-  > .input__wrap > .email__input {
+  .email__input {
     font-weight: 700;
     width: 272px;
     border-radius: 12px;
@@ -194,7 +235,6 @@ const EarlyAccessLeftTop = styled.div`
 `;
 
 const EarlyAccessContainerRight = styled.div`
-
   flex: 1;
   align-self: stretch;
   display: flex;
@@ -220,6 +260,4 @@ const EarlyAccessContainerRight = styled.div`
   @media (max-width: 900px) {
     display: none;
   }
-  
-
 `;

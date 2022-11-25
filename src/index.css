@@ -24,7 +24,10 @@ code {
 
 .top-img {
   display: none;
-
+}
+.swiper_container {
+  width: 500px;
+  overflow: hidden;
 }
 
 @media (max-width: 900px) {
@@ -32,6 +35,9 @@ code {
     display: block;
     width: auto !important;
     height: 100px !important;
-
+  }
+  .swiper_container {
+    width: 100%;
+    max-width: 90vw;
   }
 }
