@@ -11,8 +11,11 @@ import { SwiperButtonNext } from "../../components/button/SwiperButton";
 
 function EarlyAccess() {
   const [email, setEmail] = useState("");
+  const [emailValid, setEmailValid] = useState(false);
   const [name, setName] = useState("");
+  const [nameValid, setNameValid] = useState(false);
   const [phone, setPhone] = useState("");
+  const [phoneValid, setPhoneValid] = useState(false);
   const navigate = useNavigate();
   const isPortrait = useMediaQuery({
     query: "(orientation: portrait)",
@@ -20,9 +23,48 @@ function EarlyAccess() {
   const isTabletOrMobile = useMediaQuery({ maxWidth: 1224 });
   const swiper = useSwiper();
 
-  function submit() {
-    console.log(email, name, phone);
+  function validateEmailInterceptor(e: any) {
+    setEmail(e.target.value);
+    var filter =
+      /^\s*[\w\-\+_]+(\.[\w\-\+_]+)*\@[\w\-\+_]+\.[\w\-\+_]+(\.[\w\-\+_]+)*\s*$/;
+    let pass = String(e.target.value).search(filter) != -1;
+    if (pass) {
+      setEmailValid(true);
+      return true;
+    } else {
+      setEmailValid(false);
+      return false;
+    }
   }
+  function validateNameInterceptor(e: any) {
+    setName(e.target.value);
+
+    if (e.target.value.length > 3) {
+      setNameValid(true);
+      return true;
+    } else {
+      setNameValid(false);
+      return false;
+    }
+  }
+  function validatePhone(e: any) {
+    setPhone(e.target.value);
+    if (String(e.target.value).length == 10) {
+      setPhoneValid(true);
+    } else {
+      setPhoneValid(false);
+      return false;
+    }
+  }
+
+  function submit() {
+    if (emailValid && nameValid && phoneValid) {
+      console.log(submit);
+    } else if (!phoneValid) {
+      alert("10 digit dialing");
+    }
+  }
+
   return (
     <Wrapper>
       <Container>
@@ -66,7 +108,7 @@ function EarlyAccess() {
                     slidesPerView={1}
                     onSlideChange={() => console.log("slide change")}
                     onSwiper={(swiper) => console.log(swiper)}
-                    preventInteractionOnTransition={true}
+                    allowTouchMove={false}
                   >
                     <SwiperSlide>
                       {" "}
@@ -76,11 +118,22 @@ function EarlyAccess() {
                           type="email"
                           placeholder="Your email..."
                           onChange={(e) => {
-                            setEmail(e.target.value);
+                            validateEmailInterceptor(e);
                           }}
                           required
                         />
-                        <SwiperButtonNext text="Request Early Access" />
+
+                        {emailValid ? (
+                          <SwiperButtonNext text="Request Early Access" />
+                        ) : (
+                          <button
+                            onClick={() => {
+                              alert("Valid Email Required");
+                            }}
+                          >
+                            Request Early Access
+                          </button>
+                        )}
                       </div>
                     </SwiperSlide>
                     <SwiperSlide>
@@ -91,11 +144,21 @@ function EarlyAccess() {
                           type="text"
                           placeholder="Your Full Name..."
                           onChange={(e) => {
-                            setName(e.target.value);
+                            validateNameInterceptor(e);
                           }}
                           required
                         />
-                        <SwiperButtonNext text="Next" />
+                        {nameValid ? (
+                          <SwiperButtonNext text="Next" />
+                        ) : (
+                          <button
+                            onClick={() => {
+                              alert("Full Name Required");
+                            }}
+                          >
+                            Next
+                          </button>
+                        )}
                       </div>
                     </SwiperSlide>
                     <SwiperSlide>
@@ -103,14 +166,20 @@ function EarlyAccess() {
                       <div className="input__wrap">
                         <input
                           className="email__input"
-                          type="tel"
+                          type="number"
                           placeholder="Your Phone Number..."
                           onChange={(e) => {
-                            setPhone(e.target.value);
+                            validatePhone(e);
                           }}
                           required
                         />
-                        <button onClick={() => submit()}>Submit</button>
+                        <button
+                          onClick={() => {
+                            submit();
+                          }}
+                        >
+                          Submit
+                        </button>
                       </div>
                     </SwiperSlide>
                   </Swiper>
