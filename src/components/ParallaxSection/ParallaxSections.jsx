@@ -124,11 +124,12 @@ function ParallaxSections() {
       <GlobalStyle />
         <InnerParallaxSection>
           <InnerParallaxSectionContainer 
-            height="800px"
-            marginBottom={"200px"}
+            height="500px"
+            marginBottom={"300px"}
            >
             <TextSection className="text-section">
               <Text
+                marginTop="150px"
                 size="48px"
                 weight="700"
                 color="#fff"
@@ -158,7 +159,7 @@ function ParallaxSections() {
             <ImageSection>
               <Image 
                 width={"336px"} 
-                top={"10px"}
+                top={"0px"}
                 right={"0px"}
                 zIndex={"1"}
                 src={IphoneMockup1} 
@@ -167,7 +168,7 @@ function ParallaxSections() {
               <Image 
                 width={"336px"} 
                 left={"0px"}
-                bottom={"0"}
+                top={"0"}
                 zIndex={"10"}
                 src={IphoneMockup3} 
                 alt=""
@@ -175,14 +176,15 @@ function ParallaxSections() {
             </ImageSection>
           </InnerParallaxSectionContainer>
           <InnerParallaxSectionContainer
-            height="640px"
-            marginBottom={"200px"} 
+            height="500px"
+            marginBottom={"120px"} 
           >
              <TextSection>
               <Text
                 size="48px"
                 weight="700"
                 color="#fff"
+                marginTop="100px"
                 marginBottom="30px"
                 font="Poppins Bold"
               >
