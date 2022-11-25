@@ -1,4 +1,4 @@
-import React from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import styled from "styled-components";
@@ -6,20 +6,23 @@ import Wrapper from "../../helpers/Wrapper";
 import Logo from "../../assets/images/SVG/logo-outline.svg";
 import MediaQuery, { useMediaQuery } from "react-responsive";
 import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
-
 import "swiper/css";
-const SwiperButtonNext = ({}) => {
-  const swiper = useSwiper();
-  return <button onClick={() => swiper.slideNext()}>hhh</button>;
-};
+import { SwiperButtonNext } from "../../components/button/SwiperButton";
 
 function EarlyAccess() {
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const navigate = useNavigate();
   const isPortrait = useMediaQuery({
     query: "(orientation: portrait)",
   });
   const isTabletOrMobile = useMediaQuery({ maxWidth: 1224 });
   const swiper = useSwiper();
+
+  function submit() {
+    console.log(email, name, phone);
+  }
   return (
     <Wrapper>
       <Container>
@@ -35,84 +38,92 @@ function EarlyAccess() {
                 />
               </section>
               <div className="early_access_container">
-              {!isPortrait && (
-                <h1>
-                  Request <br />
-                  early access{" "}
-                </h1>
-              )}
-              {isPortrait && (
-                <h1 style={{ textAlign: "center" }}>
-                  Request <br />
-                  early access{" "}
-                </h1>
-              )}
+                {!isPortrait && (
+                  <h1>
+                    Request <br />
+                    early access{" "}
+                  </h1>
+                )}
+                {isPortrait && (
+                  <h1 style={{ textAlign: "center" }}>
+                    Request <br />
+                    early access{" "}
+                  </h1>
+                )}
 
-              {isPortrait && (
-                <p style={{ textAlign: "center" }} className="telem__slogan">
-                  Data should be local-first.
-                </p>
-              )}
-              {!isPortrait && (
-                <p className="telem__slogan">Data should be local-first.</p>
-              )}
- 
-             <div className="swiper_container">
-                <Swiper
-                  spaceBetween={50}
-                  slidesPerView={1}
-                  onSlideChange={() => console.log("slide change")}
-                  onSwiper={(swiper) => console.log(swiper)}
-                  preventInteractionOnTransition={true}
-                >
-                  <SwiperSlide>
-                    {" "}
-                    <div className="input__wrap">
-                      <input
-                        className="email__input"
-                        type="email"
-                        placeholder="Your email..."
-                        required
-                      />
-                      <SwiperButtonNext />
-                    </div>
-                  </SwiperSlide>
-                  <SwiperSlide>
-                    {" "}
-                    <div className="input__wrap">
-                      <input
-                        className="email__input"
-                        type="email"
-                        placeholder="Your email..."
-                        required
-                      />
-                      <SwiperButtonNext />
-                    </div>
-                  </SwiperSlide>
-                  <SwiperSlide>
-                    {" "}
-                    <div className="input__wrap">
-                      <input
-                        className="email__input"
-                        type="email"
-                        placeholder="Your email..."
-                        required
-                      />
-                      <SwiperButtonNext />
-                    </div>
-                  </SwiperSlide>
-                </Swiper>
-         
-         
-                <div className="disclaimer">
-                  <p>
-                    By clicking "Request early access", you agree to or{" "}
-                    <u>Terms of Service</u> and <u>Privacy Policy</u>. We'll
-                    occasionally send you account related emails.
+                {isPortrait && (
+                  <p style={{ textAlign: "center" }} className="telem__slogan">
+                    Data should be local-first.
                   </p>
+                )}
+                {!isPortrait && (
+                  <p className="telem__slogan">Data should be local-first.</p>
+                )}
+
+                <div className="swiper_container">
+                  <Swiper
+                    spaceBetween={50}
+                    slidesPerView={1}
+                    onSlideChange={() => console.log("slide change")}
+                    onSwiper={(swiper) => console.log(swiper)}
+                    preventInteractionOnTransition={true}
+                  >
+                    <SwiperSlide>
+                      {" "}
+                      <div className="input__wrap">
+                        <input
+                          className="email__input"
+                          type="email"
+                          placeholder="Your email..."
+                          onChange={(e) => {
+                            setEmail(e.target.value);
+                          }}
+                          required
+                        />
+                        <SwiperButtonNext text="Request Early Access" />
+                      </div>
+                    </SwiperSlide>
+                    <SwiperSlide>
+                      {" "}
+                      <div className="input__wrap">
+                        <input
+                          className="email__input"
+                          type="text"
+                          placeholder="Your Full Name..."
+                          onChange={(e) => {
+                            setName(e.target.value);
+                          }}
+                          required
+                        />
+                        <SwiperButtonNext text="Next" />
+                      </div>
+                    </SwiperSlide>
+                    <SwiperSlide>
+                      {" "}
+                      <div className="input__wrap">
+                        <input
+                          className="email__input"
+                          type="tel"
+                          placeholder="Your Phone Number..."
+                          onChange={(e) => {
+                            setPhone(e.target.value);
+                          }}
+                          required
+                        />
+                        <button onClick={() => submit()}>Submit</button>
+                      </div>
+                    </SwiperSlide>
+                  </Swiper>
+
+                  <div className="disclaimer">
+                    <p>
+                      By clicking "Request early access", you agree to or{" "}
+                      <u>Terms of Service</u> and <u>Privacy Policy</u>. We'll
+                      occasionally send you account related emails.
+                    </p>
+                  </div>
                 </div>
-                </div>
-             </div>
+              </div>
             </EarlyAccessLeftTop>
           </EarlyAccessLeft>
         </EarlyAccessContainerLeft>
@@ -120,10 +131,7 @@ function EarlyAccess() {
         {!isPortrait && (
           <EarlyAccessContainerRight>
             <section className="logo-img-large-container">
-              <img
-                className="logo-img-large"
-                src={Logo}
-              />
+              <img className="logo-img-large" src={Logo} />
             </section>
           </EarlyAccessContainerRight>
         )}
