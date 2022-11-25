@@ -61,7 +61,7 @@ function EarlyAccess() {
   function submit() {
     if (emailValid && nameValid && phoneValid) {
       axios
-        .post("https://submit-form.com/1Cw3kFYW", {
+        .post("https://submit-form.com/iapMVxvl", {
           email,
           name,
           phone,
