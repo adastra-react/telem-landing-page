@@ -15,9 +15,9 @@ function HomePage() {
       <Header />
       <LandingSection />
       <Jumbotron />
+      {/* <ParallaxSections /> */}
       {/* <ThreeSection/> */}
-      <ParallaxSections />
-      <CasesSection />
+      {/* <CasesSection /> */}
       <Footer/>
       <MainParticles />
     </div>

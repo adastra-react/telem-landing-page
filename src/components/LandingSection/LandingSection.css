@@ -193,6 +193,39 @@
   }
 }
 
+@media only screen and (max-width: 1268px) {
+  .landing-page-cont {
+    /* margin: 100px 0px 100px 0px; */
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .spline-wrapper{
+    display: none;
+  }
+
+  .landing-page-tagline{
+    height: 500px;
+    display: flex;
+    /* flex-direction: row; */
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+@media only screen and (max-width: 1668px) {
+  .spline {
+  position: absolute;
+  /* right: 0; */
+  top: 50%;  
+  left: 50%; 
+  transform: translate(-65%, -50%);
+}
+}
+
 @media only screen and (max-height: 1120px) {
   .landing-section {
     padding-top: 30px;
