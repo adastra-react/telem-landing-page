@@ -9,6 +9,7 @@ import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
 import "swiper/css";
 import { SwiperButtonNext } from "../../components/button/SwiperButton";
 import axios from "axios";
+import MainParticles from "../../components/Particles/MainParticles";
 
 function Success() {
   const navigate = useNavigate();
@@ -53,6 +54,7 @@ function Success() {
           </EarlyAccessContainerRight>
         )}
       </Container>
+      <MainParticles />
     </Wrapper>
   );
 }
@@ -125,41 +127,59 @@ const EarlyAccessLeftTop = styled.div`
     margin: 47px 0px 47px 10px;
   }
   .email__input {
-    font-weight: 700;
-    width: 272px;
-    border-radius: 12px;
     display: block;
-    font-size: 15px;
-    line-height: 24px;
-    padding: 12px 24px;
-    transition: background-color 0.2s ease-out 0s;
-    margin: 10px;
-    outline: none;
-    letter-spacing: -0.02em;
-    border: 0px;
+    width: 300px;
+    font-weight: 700;
     align-items: left;
-    cursor: pointer;
+    padding: 12px 24px;
+    margin: 10px;
+    text-align: center;
+    color: white;
+    border-radius: 12px !important;
+    background-color: #0a0a0a;
+    padding: 0.5rem;
+    border: 0px;
+    line-height: 24px;
+    font-size: 15px;
+    border: double 2px transparent;
+    border-radius: 6px;
+    background-image: linear-gradient(#0a0a0a, #0a0a0a),
+      linear-gradient(to right, #36add8, #1e3b8b);
+    background-origin: border-box;
+    transition: background-color 0.2s ease-out 0s;
   }
+
   .input__wrap > button {
-    font-weight: 700;
+    font-weight: bold;
+
+    height: 100%;
     width: 320px;
+    color: aliceblue;
     border-radius: 12px;
-    background-color: #35add8;
-    letter-spacing: -0.02em;
+    border: none;
+    background-image: linear-gradient(
+      to right,
+      #1e3b8b 0%,
+      #36add8 51%,
+      #1e3b8b 100%
+    );
+    background-size: 200% auto;
+    letter-spacing: 0.5px;
+    font-family: "Poppins-Bold";
     border: 0px;
     display: block;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 24px;
     padding: 12px 24px;
     margin: 10px;
-    transition: 0.2s ease-out 0s;
+    transition: 0.8s ease-out 0s;
     cursor: pointer;
     :hover {
+      background-position: right center;
       opacity: 0.8;
     }
   }
 `;
-
 const EarlyAccessContainerRight = styled.div`
   flex: 1;
   align-self: stretch;
