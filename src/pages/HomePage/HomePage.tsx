@@ -14,10 +14,10 @@ function HomePage() {
     <div className='home-page'>
       <Header />
       <LandingSection />
-      <Jumbotron />
-      {/* <ParallaxSections /> */}
+      {/* <Jumbotron /> */}
+      <ParallaxSections />
       {/* <ThreeSection/> */}
-      {/* <CasesSection /> */}
+      <CasesSection />
       <Footer/>
       <MainParticles />
     </div>

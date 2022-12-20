@@ -64,7 +64,7 @@
 @media only screen and (max-width: 1163px) {
     .jumbotron-outter-cont {
         display: flex;
-        flex-direction: column;
+        /* flex-direction: column; */
         justify-content: space-evenly;
         align-items: flex-start;
         justify-content: space-around;

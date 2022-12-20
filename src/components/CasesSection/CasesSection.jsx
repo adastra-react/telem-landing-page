@@ -19,6 +19,17 @@ const CaseSection = styled.section`
   }
 `
 
+const HeaderText = styled.h1`
+  font-size:  ${props => props.size || '16px'};
+  font-weight: ${props => props.weight || '400'};
+  color: ${props => props.color || '#fff'};
+  font-family: ${props => props.font || 'Poppins'};
+  margin-bottom: ${props => props.marginBottom || '0px'};
+  letter-spacing: ${props => props.letterSpacing || '0px'};
+  opacity: ${props => props.opacity || '1'};
+
+`
+
 const Text = styled.p`
   font-size:  ${props => props.size || '16px'};
   font-weight: ${props => props.weight || '400'};
@@ -26,13 +37,11 @@ const Text = styled.p`
   font-family: ${props => props.font || 'Poppins'};
   margin-bottom: ${props => props.marginBottom || '0px'};
   letter-spacing: ${props => props.letterSpacing || '0px'};
-  opacity: ${props => props.opacity || '1'} ;
+  opacity: ${props => props.opacity || '1'};
 
-  /* *{
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
-  } */
+  @media only screen and (max-width: 614px) {
+    font-size: 15px;
+  }
 `
 
 const TextSection = styled.div`
@@ -54,6 +63,16 @@ const CardInnerContainer = styled.div`
   max-width: 1303px;
   height: 250px;
   /* background-color: red; */
+
+  @media only screen and (max-width: 1330px) {
+    flex-direction: column;
+    height: 500px;
+    padding: 0 40px;
+  }
+
+  @media only screen and (max-width: 614px) {
+    height: 390px;
+  }
 `
 
 const Card = styled.div`
@@ -74,12 +93,26 @@ const Card = styled.div`
     padding: 0;
     text-align: left;
   }
+
+  @media only screen and (max-width: 614px) {
+    height: 100px;
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    flex-direction: row;
+    align-items: center;
+  }
 `
 
 const CardIcon = styled.img`
   width: 50px;
   height: 50px;
-  font-family: ${props => props.font || 'Poppins'};;
+  font-family: ${props => props.font || 'Poppins'};
+
+  @media only screen and (max-width: 614px) {
+    width: 30px;
+    height: 30px;
+  }
 `
 
 function CasesSection() {
@@ -88,12 +121,12 @@ function CasesSection() {
     <CaseSection>
       <GlobalStyle />
       <TextSection>
-        <Text
+        <HeaderText
           size="48px"
           font="Poppins Bold"
          >
           Use Cases
-        </Text>
+        </HeaderText>
       </TextSection>
       <CardContainer>
         <CardInnerContainer>
