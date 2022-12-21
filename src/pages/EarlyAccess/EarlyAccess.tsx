@@ -22,7 +22,7 @@ function EarlyAccess() {
   const isPortrait = useMediaQuery({
     query: "(orientation: portrait)",
   });
-  const isTabletOrMobile = useMediaQuery({ maxWidth: 1224 });
+  const isTabletOrMobile = useMediaQuery({ maxWidth: 767 });
   const swiper = useSwiper();
   const handleSubmit = (event: any) => {
     event.preventDefault();
@@ -88,34 +88,35 @@ function EarlyAccess() {
         <EarlyAccessContainerLeft>
           <EarlyAccessLeft>
             <EarlyAccessLeftTop>
-              <section>
-                <img
-                  style={{ textAlign: "center" }}
-                  className="logo-img top-img"
-                  src={Logo}
-                  onClick={() => navigate("/")}
-                />
-              </section>
+              {isTabletOrMobile && (
+                <section>
+                  <img
+                    style={{ textAlign: "center" }}
+                    className="logo-img top-img"
+                    src={Logo}
+                    onClick={() => navigate("/")}
+                  />
+                </section>
+              )}
               <div className="early_access_container">
-                {!isPortrait && (
+                {!isTabletOrMobile && (
                   <h1>
                     Request <br />
                     early access{" "}
                   </h1>
                 )}
-                {isPortrait && (
+                {isTabletOrMobile && (
                   <h1 style={{ textAlign: "center" }}>
                     Request <br />
                     early access{" "}
                   </h1>
                 )}
 
-                {isPortrait && (
-                  <p style={{ textAlign: "center" }} className="telem__slogan">
-                    Data should be local-first.
-                  </p>
+                {!isTabletOrMobile && (
+                  <p className="telem__slogan">Data should be local-first.</p>
                 )}
-                {!isPortrait && (
+
+                {isTabletOrMobile && (
                   <p className="telem__slogan">Data should be local-first.</p>
                 )}
 
@@ -200,7 +201,6 @@ function EarlyAccess() {
                       </form>
                     </SwiperSlide>
                   </Swiper>
-
                   <div className="disclaimer">
                     <p>
                       By clicking "Request early access", you agree to or{" "}
@@ -214,13 +214,13 @@ function EarlyAccess() {
           </EarlyAccessLeft>
         </EarlyAccessContainerLeft>
 
-        {!isPortrait && (
-          <EarlyAccessContainerRight>
+        <EarlyAccessContainerRight>
+          {!isTabletOrMobile && (
             <section className="logo-img-large-container">
               <img className="logo-img-large" src={Logo} />
             </section>
-          </EarlyAccessContainerRight>
-        )}
+          )}
+        </EarlyAccessContainerRight>
       </Container>
       <MainParticles />
     </Wrapper>
@@ -231,27 +231,36 @@ export default EarlyAccess;
 
 const EarlyAccessContainerLeft = styled.div`
   display: flex;
+  /* padding: 10px 0 0px 0; */
   color: white;
   background-color: #171717;
   width: 500px;
+  /* overflow-x: hidden; */
   height: 100vh;
-
   .disclaimer {
     display: block;
     font-size: 14px;
+    /* background-color: #171717; */
     padding-top: 50px;
-    width: 300px;
+    width: 320px;
 
     u {
       :hover {
         cursor: pointer;
+
         text-decoration: none;
       }
     }
   }
 
-  @media (max-width: 900px) {
+  @media (min-width: 767px) and (max-width: 991px) {
+    width: 50%;
+  }
+
+  @media (max-width: 767px) {
     width: 100%;
+    overflow-x: hidden;
+    text-align: center;
   }
 `;
 
@@ -264,10 +273,24 @@ const EarlyAccessLeft = styled.div`
   flex-direction: column;
   align-items: center;
   margin: auto;
+  width: 300px;
+
+  background-color: #171717;
+
+  @media (min-width: 767px) {
+    width: 100%;
+    /* height: 100%; */
+  }
+
+  @media (max-width: 767px) {
+    width: 100%;
+    height: 100%;
+  }
 `;
 
 const EarlyAccessLeftTop = styled.div`
   align-items: center;
+  padding: 50px 0 50px 0;
 
   > section {
     display: flex;
@@ -275,6 +298,7 @@ const EarlyAccessLeftTop = styled.div`
     justify-content: center;
     text-align: center;
     font-size: 20px;
+
     > p {
       margin-left: 10px;
     }
@@ -286,12 +310,13 @@ const EarlyAccessLeftTop = styled.div`
     text-align: left;
     margin-bottom: 100px;
     margin: 47px 0px 47px 9px;
+    width: 320px;
   }
 
   .telem__slogan {
     font-size: 18px;
     line-height: 1.55;
-
+    width: 320px;
     margin: 47px 0px 47px 10px;
   }
   .email__input {
@@ -378,7 +403,7 @@ const EarlyAccessContainerRight = styled.div`
     font-size: 24px;
     color: white;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 767px) {
     display: none;
   }
 `;
