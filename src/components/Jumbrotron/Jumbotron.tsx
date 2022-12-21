@@ -5,32 +5,28 @@ import ManagementIcon from "../../assets/icons/management.svg";
 import styled from "styled-components";
 import MediaQuery, { useMediaQuery } from "react-responsive";
 
-const sizes = {
-  mobileS: "320px",
-  mobileM: "375px",
-  mobileL: "425px",
-  tablet: "768px",
-  laptop: "1024px",
-  laptopL: "1440px",
-  desktop: "2560px",
-};
+const JumbotronOuterContainer = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 270px;
+  width: 100%;
+  max-width: 1303px;
 
-export const devices = {
-  mobileS: `(min-width: ${sizes.mobileS})`,
-  mobileM: `(min-width: ${sizes.mobileM})`,
-  mobileL: `(min-width: ${sizes.mobileL})`,
-  tablet: `(min-width: ${sizes.tablet})`,
-  laptop: `(min-width: ${sizes.laptop})`,
-  laptopL: `(min-width: ${sizes.laptopL})`,
-  desktop: `(min-width: ${sizes.desktop})`,
-};
+  @media (max-width: 992px) {
+    flex-direction: column;
+  }
+`;
 
 const JumbotronContainer = styled.div`
-  height: 100px;
+  height: 150px;
   width: 390px;
   display: flex;
   justify-content: space-evenly;
   align-items: center;
+  @media (max-width: 992px) {
+    margin: 20px 0 20px 0;
+  }
 `;
 
 const ImageContainer = styled.div``;
@@ -61,9 +57,10 @@ const Text = styled.p`
 `;
 
 function Jumbotron() {
+  const isPortrait = useMediaQuery({ query: "(orientation: portrait)" });
   return (
     <div className="jumbotron">
-      <div className="jumbotron-outter-cont">
+      <JumbotronOuterContainer>
         <JumbotronContainer>
           <ImageContainer>
             <img className="jumbotron-item-img" src={NotePad} alt="" />
@@ -123,7 +120,7 @@ function Jumbotron() {
             </Text>
           </TextContainer>
         </JumbotronContainer>
-      </div>
+      </JumbotronOuterContainer>
     </div>
   );
 }
