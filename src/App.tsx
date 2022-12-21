@@ -1,15 +1,14 @@
-import React from 'react';
+import React from "react";
 import { BrowserRouter as Router, Link, Routes, Route } from "react-router-dom";
-import HomePage from './pages/HomePage/HomePage';
-import EarlyAccess from './pages/EarlyAccess/EarlyAccess';
-import Success from './pages/EarlyAccess/Success';
-import { ParallaxProvider } from 'react-scroll-parallax';
-import styled from 'styled-components';
+import HomePage from "./pages/HomePage/HomePage";
+import EarlyAccess from "./pages/EarlyAccess/EarlyAccess";
+import Success from "./pages/EarlyAccess/Success";
+import { ParallaxProvider } from "react-scroll-parallax";
+import styled from "styled-components";
 
 const Container = styled.div`
   /* overflow-x: 'hidden'; */
-`
-
+`;
 
 function App() {
   return (
@@ -24,7 +23,7 @@ function App() {
         </Router>
       </Container>
     </ParallaxProvider>
-  )
+  );
 }
 
-export default App
+export default App;

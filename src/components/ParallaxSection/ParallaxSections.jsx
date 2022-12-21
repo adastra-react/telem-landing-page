@@ -6,7 +6,7 @@ import IphoneMockup2 from '../../assets/Mockups/iPhone 13 Pro Max-1_iphone13prom
 import IphoneMockup3 from '../../assets/Mockups/iPhone 13 Pro Max-devices_iphone13promaxgold_portrait.png';
 import DashMock1 from '../../assets/Mockups/Houses-1.png';
 import DashMock2 from '../../assets/Mockups/Houses.png';
-import DashImg from '../../assets/images/dashboard/dash_houses.png';
+// import DashImg from '../../assets/images/dashboard/dash_houses.png';
 import GlobalStyle from '../../helpers/Fonts';
 
 const ParallaxSection = styled.div`
@@ -26,6 +26,7 @@ const InnerParallaxSection = styled.div`
     /* padding: 0; */
     width: 100%;
     max-width: 1303px;
+    padding: 0 20px;
 `;
 
 ////////////////////////////////////////////
@@ -40,12 +41,26 @@ const InnerParallaxSectionContainer = styled.div`
   margin-bottom: ${props => props.marginBottom};
   /* align-items: center; */
   height: ${props => props.height};
-  padding: 0px;
+  /* padding: 0px; */
   width: 100%;
   top: 0; 
   /* transition: top 0.3s ease-in-out; */
   @media(max-height: 1120px) {
     /* padding: 90px 0; */
+  }
+
+  @media only screen and (max-width: 1328px) {
+    display: flex;
+    flex-direction: column;
+    height: 1000px;
+    margin: 0;
+    text-align: center;
+    margin-bottom: 100px;
+    /* padding: 20px; */
+    /* width: 100%; */
+  }
+  @media only screen and (max-width: 614px) {
+    margin-bottom: 0;
   }
 `
 
@@ -58,6 +73,9 @@ const TextSection = styled.div`
   padding-right: 120px;
   /* border-bottom: 1px solid black; */
   /* background-color: blue; */
+  @media only screen and (max-width: 1328px) {
+    padding: 0;
+  }
 `;
 
 const Text = styled.p`
@@ -68,6 +86,15 @@ const Text = styled.p`
   margin-top: ${props => props.marginTop || '0px'};
   margin-bottom: ${props => props.marginBottom || '0px'};
   letter-spacing: ${props => props.letterSpacing || '0px'};
+
+  @media only screen and (max-width: 1328px) {
+    padding: 0;
+    margin-top: 0;
+  }
+
+  @media only screen and (max-width: 614px) {
+    margin-bottom: 30px;
+  }
 `
 ////////////////////////////////////////////
 ////       Left Parallax Section       /////
@@ -92,6 +119,10 @@ const ImageSection = styled.div`
   }
 `
 
+const SmImage = styled.img`
+  
+`
+
 const Image = styled.img`
   width: ${props => props.width};
   left: ${props => props.left};
@@ -102,7 +133,44 @@ const Image = styled.img`
   position: absolute;
   margin: 0;
   padding: 0;
+
+  @media only screen and (max-width: 1328px) {
+    z-index: 0;
+    position: absolute;
+    /* width: 100%; */
+  }
+
+  @media only screen and (max-width: 614px) {
+    z-index: 0;
+    position: absolute;
+    width: 70%;
+  }
 `
+
+const DashImg = styled.img`
+  width: ${props => props.width};
+  left: ${props => props.left};
+  right: ${props => props.right};
+  top: ${props => props.top};
+  bottom: ${props => props.bottom};
+  z-index: ${props => props.zIndex || '0'};
+  position: static;
+  margin: 0;
+  padding: 0;
+
+  @media only screen and (max-width: 1328px) {
+    z-index: 0;
+    position: absolute;
+    /* width: 100%; */
+  }
+
+  @media only screen and (max-width: 614px) {
+    z-index: 0;
+    position: static;
+    width: 100%;
+  }
+`
+
 ////////////////////////////////////////////
 ////      Right Parallax Section       /////
 ////////////////////////////////////////////
@@ -177,7 +245,7 @@ function ParallaxSections() {
           </InnerParallaxSectionContainer>
           <InnerParallaxSectionContainer
             height="500px"
-            marginBottom={"120px"} 
+            marginBottom={"300px"} 
           >
              <TextSection>
               <Text
@@ -211,7 +279,7 @@ function ParallaxSections() {
               </Text>
             </TextSection>
             <ImageSection className="image-section">
-              <Image 
+              <DashImg 
                 width={"550px"}
                 left={"0px"}
                 bottom={"0px"}
@@ -220,7 +288,7 @@ function ParallaxSections() {
                 alt="" 
               /> 
 
-              <Image 
+              <DashImg 
                 width={"500px"} 
                 top={"0px"}
                 right={"0px"}
