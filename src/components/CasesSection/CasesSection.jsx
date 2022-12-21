@@ -39,7 +39,7 @@ const Text = styled.p`
   opacity: ${(props) => props.opacity || "1"};
 
   @media only screen and (max-width: 614px) {
-    font-size: 15px;
+    font-size: 12px;
   }
 `;
 
@@ -84,13 +84,6 @@ const Card = styled.div`
   align-items: center;
   /* padding: 0 40px; */
 
-  > div {
-    /* background-color: red; */
-    width: 250px;
-    padding: 0;
-    text-align: left;
-  }
-
   @media only screen and (max-width: 614px) {
     height: 100px;
     width: 100%;
@@ -98,8 +91,18 @@ const Card = styled.div`
     justify-content: space-evenly;
     flex-direction: row;
     align-items: center;
+    padding: 5px;
   }
 `;
+
+const CardTextContainer = styled.div`
+    width: 250px;
+    padding: 0;
+
+    @media only screen and (max-width: 614px) {
+    width: 180px;
+  }
+`
 
 const CardIcon = styled.img`
   width: 50px;
@@ -125,27 +128,27 @@ function CasesSection() {
         <CardInnerContainer>
           <Card>
             <CardIcon src={HomeIcon} />
-            <div>
+            <CardTextContainer>
               <Text font="Poppins Regular" size="18px">
                 Manage Airbnb properties from our dashboard
               </Text>
-            </div>
+            </CardTextContainer>
           </Card>
           <Card>
             <CardIcon src={GroupeIcon} />
-            <div>
+            <CardTextContainer>
               <Text font="Poppins Regular" size="18px">
                 Create fully manged self checkin for your guests
               </Text>
-            </div>
+            </CardTextContainer>
           </Card>
           <Card backgroundColor="#1E1E1E">
             <CardIcon src={Flow} />
-            <div>
+            <CardTextContainer>
               <Text font="Poppins Regular" size="18px" opacity=".5">
                 Workflows (Coming Soon!)
               </Text>
-            </div>
+            </CardTextContainer>
           </Card>
         </CardInnerContainer>
       </CardContainer>
