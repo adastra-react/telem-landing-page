@@ -233,8 +233,9 @@
 }
 
 @media only screen and (max-height: 1120px) {
-  .landing-section {
-    padding-top: 30px;
+  .landing-section-main-text-cont {
+    display: grid;
+    place-items: center;
   }
 }
 

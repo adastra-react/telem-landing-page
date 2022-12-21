@@ -9,7 +9,7 @@ const JumbotronOuterContainer = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 270px;
+  /* height: 270px; */
   width: 100%;
   max-width: 1303px;
 

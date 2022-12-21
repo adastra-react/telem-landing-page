@@ -16,7 +16,7 @@
   flex-direction: row;
   align-items: center;
   justify-content: space-around;
-  margin: 0px 0 300px 0;
+  margin: 150px 0 200px 0;
 }
 
 /* .jumbotron-outter-cont {
@@ -91,5 +91,19 @@
     width: 400px;
     padding: 0px;
     margin: 0px;
+  }
+}
+
+@media only screen and (max-width: 1164px) {
+  .jumbotron{
+    margin: 0px 0 50px 0;
+  }
+}
+
+@media only screen and (max-width: 992px) {
+  .jumbotron{
+    height: 100%;
+    margin: 0 0 100px 0;
+    padding: 0;
   }
 }
