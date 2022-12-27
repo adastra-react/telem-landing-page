@@ -1,7 +1,11 @@
 import React, { Suspense, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
+import "swiper/css";
+import { SwiperButtonNext } from "../../components/button/SwiperButton";
 import axios from "axios";
 import "./LandingSection.css";
+
 // import SmartCityImage from '../../assets/images/SVG/home-illlustration.svg'
 import SplineScene from "../../assets/Spline/scene.splinecode";
 
@@ -11,13 +15,17 @@ const Spline = React.lazy(() => import("@splinetool/react-spline"));
 function LandingSection() {
   const [email, setEmail] = useState("");
   const [emailValid, setEmailValid] = useState(false);
+  const [name, setName] = useState("");
+  const [nameValid, setNameValid] = useState(false);
+  const [phone, setPhone] = useState("");
+  const [phoneValid, setPhoneValid] = useState(false);
   const navigate = useNavigate();
 
   function validateEmailInterceptor(e) {
-    setEmail(e);
+    setEmail(e.target.value);
     var filter =
       /^\s*[\w\-\+_]+(\.[\w\-\+_]+)*\@[\w\-\+_]+\.[\w\-\+_]+(\.[\w\-\+_]+)*\s*$/;
-    let pass = String(e).search(filter) != -1;
+    let pass = String(e.target.value).search(filter) != -1;
     if (pass) {
       setEmailValid(true);
       return true;
@@ -26,12 +34,34 @@ function LandingSection() {
       return false;
     }
   }
+  function validateNameInterceptor(e) {
+    setName(e.target.value);
+
+    if (e.target.value.length > 3) {
+      setNameValid(true);
+      return true;
+    } else {
+      setNameValid(false);
+      return false;
+    }
+  }
+  function validatePhone(e) {
+    setPhone(e.target.value);
+    if (String(e.target.value).length == 10) {
+      setPhoneValid(true);
+    } else {
+      setPhoneValid(false);
+      return false;
+    }
+  }
 
   function submit() {
-    if (emailValid) {
+    if (emailValid && nameValid && phoneValid) {
       axios
-        .post("https://submit-form.com/", {
+        .post("https://submit-form.com/iapMVxvl", {
           email,
+          name,
+          phone,
         })
         .then(function (response) {
           navigate("/success");
@@ -39,8 +69,8 @@ function LandingSection() {
         .catch(function (response) {
           alert("Form not submitted. Please check internet connection.");
         });
-    } else {
-      alert("Email not valid");
+    } else if (!phoneValid) {
+      alert("10 digit dialing");
     }
   }
 
@@ -58,23 +88,87 @@ function LandingSection() {
                 guess focuses on relaxing
               </p>
               <div className="landing-page-input-container">
-                <input
-                  placeholder="Your email"
-                  type="email"
-                  name=""
-                  id=""
-                  onChange={(e) => {
-                    validateEmailInterceptor(e.target.value);
-                  }}
-                />
-                <button
-                  type="submit"
-                  onClick={() => {
-                    submit();
-                  }}
-                >
-                  Request early access
-                </button>
+                <div className="swiper_container">
+                  <Swiper
+                    spaceBetween={50}
+                    slidesPerView={1}
+                    onSlideChange={() => console.log("slide change")}
+                    onSwiper={(swiper) => console.log(swiper)}
+                    allowTouchMove={false}
+                  >
+                    <SwiperSlide>
+                      {" "}
+                      <div className="input__wrap">
+                        <input
+                          type="email"
+                          placeholder="Your email..."
+                          onChange={(e) => {
+                            validateEmailInterceptor(e);
+                          }}
+                          required
+                        />
+
+                        {emailValid ? (
+                          <SwiperButtonNext text="Request Early Access" />
+                        ) : (
+                          <button
+                            onClick={() => {
+                              alert("Valid Email Required");
+                            }}
+                          >
+                            Request Early Access
+                          </button>
+                        )}
+                      </div>
+                    </SwiperSlide>
+                    <SwiperSlide>
+                      {" "}
+                      <div className="input__wrap">
+                        <input
+                          className="email__input"
+                          type="text"
+                          placeholder="Your Full Name..."
+                          onChange={(e) => {
+                            validateNameInterceptor(e);
+                          }}
+                          required
+                        />
+                        {nameValid ? (
+                          <SwiperButtonNext text="Next" />
+                        ) : (
+                          <button
+                            onClick={() => {
+                              alert("Full Name Required");
+                            }}
+                          >
+                            Next
+                          </button>
+                        )}
+                      </div>
+                    </SwiperSlide>
+                    <SwiperSlide>
+                      {" "}
+                      <div className="input__wrap">
+                        <input
+                          className="email__input"
+                          type="number"
+                          placeholder="Your Phone Number..."
+                          onChange={(e) => {
+                            validatePhone(e);
+                          }}
+                          required
+                        />
+                        <button
+                          onClick={() => {
+                            submit();
+                          }}
+                        >
+                          Submit
+                        </button>
+                      </div>
+                    </SwiperSlide>
+                  </Swiper>
+                </div>
               </div>
             </div>
           </div>
