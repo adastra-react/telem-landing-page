@@ -29,10 +29,10 @@ code {
   width: 420px;
   overflow: hidden;
 }
-.disclaimer{
+.disclaimer {
   margin-left: 10px;
 }
-.early_access_container{
+.early_access_container {
   margin-left: 80px;
 }
 
@@ -42,7 +42,7 @@ code {
     width: auto !important;
     height: 100px !important;
   }
-  .early_access_container{
+  .early_access_container {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -53,18 +53,26 @@ code {
     width: 100%;
     max-width: 90vw;
   }
-  .early_access_container h1{
+  .early_access_container h1 {
     margin: 20px 0 0 0 !important;
     padding: 0 !important;
   }
-  .input__wrap{
+  .input__wrap {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    width: 100% !important;
   }
-  .disclaimer{
+  .disclaimer {
     display: block;
     margin: 0 auto;
+  }
+  .swiper_container {
+    height: 300px;
+  }
+  .landing-page-input-container button {
+    margin-left: 0 !important;
+    margin-top: 15px !important;
   }
 }

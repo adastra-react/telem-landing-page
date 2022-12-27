@@ -81,7 +81,7 @@
   padding: 0;
 }
 
-.landing-page-input-container > input {
+.landing-page-input-container input {
   width: 238px;
   padding: 0;
   margin: 0;
@@ -97,15 +97,15 @@
   background-clip: padding-box, border-box;
 }
 
-.landing-page-input-container > input:focus {
+.landing-page-input-container input:focus {
   outline: none;
   border: double 2px #36add8;
 }
 
-.landing-page-input-container > button {
+.landing-page-input-container button {
   width: 238px;
-  margin: 0;
-  padding: 0;
+  margin: 0 0 0 15px;
+  padding: 12px 15px;
   height: 100%;
   border-radius: 12px;
   border: none;
@@ -126,16 +126,16 @@
   border-radius: 12px;
 }
 
-.landing-page-input-container > button:hover {
+.landing-page-input-container button:hover {
   background-position: right center;
 }
 
-.landing-page-input-container > input::placeholder {
+.landing-page-input-container input::placeholder {
   color: #949292;
   /* padding: 12px 16px; */
 }
 
-.landing-page-input-container > input[type="email"] {
+.landing-page-input-container input[type="email"] {
   color: rgba(255, 255, 255, 0.3);
   font-family: "Poppins-Bold";
   box-sizing: border-box;
@@ -197,6 +197,9 @@
   .landing-section-main-image {
     height: 270px;
   }
+  .landing-page-input-container {
+    justify-content: center;
+  }
 }
 
 @media only screen and (max-width: 1268px) {
@@ -220,6 +223,18 @@
     justify-content: center;
     align-items: center;
   }
+}
+
+.input__wrap {
+  display: flex;
+  width: 100% !important;
+}
+
+input {
+  color: white !important;
+}
+.swiper_container {
+  width: 430px;
 }
 
 @media only screen and (max-width: 1668px) {
