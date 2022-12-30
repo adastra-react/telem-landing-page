@@ -4,6 +4,8 @@
 
 .home-page{
     z-index: 10;
+    height: auto;
+    /* padding: 60px; */
 }
 
 .home-page::-webkit-scrollbar {
