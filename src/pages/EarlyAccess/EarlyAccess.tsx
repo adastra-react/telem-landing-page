@@ -319,6 +319,12 @@ const EarlyAccessLeftTop = styled.div`
     width: 320px;
     margin: 47px 0px 47px 10px;
   }
+
+  .input__wrap {
+    display: flex;
+    flex-direction: column;
+  }
+
   .email__input {
     display: block;
     width: 300px;
@@ -350,7 +356,6 @@ const EarlyAccessLeftTop = styled.div`
 
   .input__wrap > button {
     font-weight: bold;
-
     height: 100%;
     width: 320px;
     color: aliceblue;
