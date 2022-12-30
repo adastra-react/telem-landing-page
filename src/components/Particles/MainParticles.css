@@ -6,3 +6,9 @@
     top: 0;
     opacity: 0.6;
 }
+
+@media only screen and (max-width: 1268px) {
+    #tsparticles{
+        display: none !important;
+    }
+  }
