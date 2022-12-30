@@ -9,6 +9,7 @@ import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
 import "swiper/css";
 import { SwiperButtonNext } from "../../components/button/SwiperButton";
 import axios from "axios";
+import MainParticles from "../../components/Particles/MainParticles";
 
 function EarlyAccess() {
   const [email, setEmail] = useState("");
@@ -21,8 +22,12 @@ function EarlyAccess() {
   const isPortrait = useMediaQuery({
     query: "(orientation: portrait)",
   });
-  const isTabletOrMobile = useMediaQuery({ maxWidth: 1224 });
+  const isTabletOrMobile = useMediaQuery({ maxWidth: 767 });
   const swiper = useSwiper();
+  const handleSubmit = (event: any) => {
+    event.preventDefault();
+    // Perform form submission logic here
+  };
 
   function validateEmailInterceptor(e: any) {
     setEmail(e.target.value);
@@ -83,34 +88,35 @@ function EarlyAccess() {
         <EarlyAccessContainerLeft>
           <EarlyAccessLeft>
             <EarlyAccessLeftTop>
-              <section>
-                <img
-                  style={{ textAlign: "center" }}
-                  className="logo-img top-img"
-                  src={Logo}
-                  onClick={() => navigate("/")}
-                />
-              </section>
+              {isTabletOrMobile && (
+                <section>
+                  <img
+                    style={{ textAlign: "center" }}
+                    className="logo-img top-img"
+                    src={Logo}
+                    onClick={() => navigate("/")}
+                  />
+                </section>
+              )}
               <div className="early_access_container">
-                {!isPortrait && (
+                {!isTabletOrMobile && (
                   <h1>
                     Request <br />
                     early access{" "}
                   </h1>
                 )}
-                {isPortrait && (
+                {isTabletOrMobile && (
                   <h1 style={{ textAlign: "center" }}>
                     Request <br />
                     early access{" "}
                   </h1>
                 )}
 
-                {isPortrait && (
-                  <p style={{ textAlign: "center" }} className="telem__slogan">
-                    Data should be local-first.
-                  </p>
+                {!isTabletOrMobile && (
+                  <p className="telem__slogan">Data should be local-first.</p>
                 )}
-                {!isPortrait && (
+
+                {isTabletOrMobile && (
                   <p className="telem__slogan">Data should be local-first.</p>
                 )}
 
@@ -124,7 +130,7 @@ function EarlyAccess() {
                   >
                     <SwiperSlide>
                       {" "}
-                      <div className="input__wrap">
+                      <form onSubmit={handleSubmit} className="input__wrap">
                         <input
                           className="email__input"
                           type="email"
@@ -146,11 +152,11 @@ function EarlyAccess() {
                             Request Early Access
                           </button>
                         )}
-                      </div>
+                      </form>
                     </SwiperSlide>
                     <SwiperSlide>
                       {" "}
-                      <div className="input__wrap">
+                      <form onSubmit={handleSubmit} className="input__wrap">
                         <input
                           className="email__input"
                           type="text"
@@ -171,11 +177,11 @@ function EarlyAccess() {
                             Next
                           </button>
                         )}
-                      </div>
+                      </form>
                     </SwiperSlide>
                     <SwiperSlide>
                       {" "}
-                      <div className="input__wrap">
+                      <form onSubmit={handleSubmit} className="input__wrap">
                         <input
                           className="email__input"
                           type="number"
@@ -192,10 +198,9 @@ function EarlyAccess() {
                         >
                           Submit
                         </button>
-                      </div>
+                      </form>
                     </SwiperSlide>
                   </Swiper>
-
                   <div className="disclaimer">
                     <p>
                       By clicking "Request early access", you agree to or{" "}
@@ -209,14 +214,15 @@ function EarlyAccess() {
           </EarlyAccessLeft>
         </EarlyAccessContainerLeft>
 
-        {!isPortrait && (
-          <EarlyAccessContainerRight>
+        <EarlyAccessContainerRight>
+          {!isTabletOrMobile && (
             <section className="logo-img-large-container">
               <img className="logo-img-large" src={Logo} />
             </section>
-          </EarlyAccessContainerRight>
-        )}
+          )}
+        </EarlyAccessContainerRight>
       </Container>
+      <MainParticles />
     </Wrapper>
   );
 }
@@ -225,27 +231,36 @@ export default EarlyAccess;
 
 const EarlyAccessContainerLeft = styled.div`
   display: flex;
+  /* padding: 10px 0 0px 0; */
   color: white;
   background-color: #171717;
   width: 500px;
+  /* overflow-x: hidden; */
   height: 100vh;
-
   .disclaimer {
     display: block;
     font-size: 14px;
+    /* background-color: #171717; */
     padding-top: 50px;
-    width: 300px;
+    width: 320px;
 
     u {
       :hover {
         cursor: pointer;
+
         text-decoration: none;
       }
     }
   }
 
-  @media (max-width: 900px) {
+  @media (min-width: 767px) and (max-width: 991px) {
+    width: 50%;
+  }
+
+  @media (max-width: 767px) {
     width: 100%;
+    overflow-x: hidden;
+    text-align: center;
   }
 `;
 
@@ -258,10 +273,24 @@ const EarlyAccessLeft = styled.div`
   flex-direction: column;
   align-items: center;
   margin: auto;
+  width: 300px;
+
+  background-color: #171717;
+
+  @media (min-width: 767px) {
+    width: 100%;
+    /* height: 100%; */
+  }
+
+  @media (max-width: 767px) {
+    width: 100%;
+    height: 100%;
+  }
 `;
 
 const EarlyAccessLeftTop = styled.div`
   align-items: center;
+  padding: 50px 0 50px 0;
 
   > section {
     display: flex;
@@ -269,6 +298,7 @@ const EarlyAccessLeftTop = styled.div`
     justify-content: center;
     text-align: center;
     font-size: 20px;
+
     > p {
       margin-left: 10px;
     }
@@ -280,45 +310,71 @@ const EarlyAccessLeftTop = styled.div`
     text-align: left;
     margin-bottom: 100px;
     margin: 47px 0px 47px 9px;
+    width: 320px;
   }
 
   .telem__slogan {
     font-size: 18px;
     line-height: 1.55;
-
+    width: 320px;
     margin: 47px 0px 47px 10px;
   }
   .email__input {
-    font-weight: 700;
-    width: 272px;
-    border-radius: 12px;
     display: block;
-    font-size: 15px;
-    line-height: 24px;
-    padding: 12px 24px;
-    transition: background-color 0.2s ease-out 0s;
-    margin: 10px;
-    outline: none;
-    letter-spacing: -0.02em;
-    border: 0px;
+    width: 300px;
+    font-weight: 700;
     align-items: left;
-    cursor: pointer;
+    padding: 12px 24px;
+    margin: 10px;
+    text-align: center;
+    color: white;
+    border-radius: 12px !important;
+    background-color: #0a0a0a;
+    padding: 0.5rem;
+    border: 0px;
+    line-height: 24px;
+    font-size: 15px;
+    border: double 2px transparent;
+    border-radius: 6px;
+    border: double 2px #36add8;
+
+    background-image: linear-gradient(#0a0a0a, #0a0a0a),
+      linear-gradient(to right, #36add8, #1e3b8b);
+    background-origin: border-box;
+    transition: background-color 0.2s ease-out 0s;
+    :focus {
+      outline: none;
+      border: double 2px #36add8;
+    }
   }
+
   .input__wrap > button {
-    font-weight: 700;
+    font-weight: bold;
+
+    height: 100%;
     width: 320px;
+    color: aliceblue;
     border-radius: 12px;
-    background-color: #35add8;
-    letter-spacing: -0.02em;
+    border: none;
+    background-image: linear-gradient(
+      to right,
+      #1e3b8b 0%,
+      #36add8 51%,
+      #1e3b8b 100%
+    );
+    background-size: 200% auto;
+    letter-spacing: 0.5px;
+    font-family: "Poppins-Bold";
     border: 0px;
     display: block;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 24px;
     padding: 12px 24px;
     margin: 10px;
-    transition: 0.2s ease-out 0s;
+    transition: 0.8s ease-out 0s;
     cursor: pointer;
     :hover {
+      background-position: right center;
       opacity: 0.8;
     }
   }
@@ -347,7 +403,7 @@ const EarlyAccessContainerRight = styled.div`
     font-size: 24px;
     color: white;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 767px) {
     display: none;
   }
 `;

@@ -24,7 +24,6 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  height: auto;
   width: 100%;
   max-width: 1303px;
   z-index: 100;
@@ -97,7 +96,8 @@
   background-clip: padding-box, border-box;
 }
 
-.landing-page-input-container input:focus {
+
+.landing-page-input-container > input:focus {
   outline: none;
   border: double 2px #36add8;
 }
