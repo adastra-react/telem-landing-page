@@ -92,7 +92,7 @@ function Jumbotron() {
               fontWeight="600"
               marginBottom="30px"
             >
-              2. Sign Up
+              2. Select a Plan
             </Text>
             <Text size="17px" font="Poppins Regular">
               Select the plan right for you and schedule equipment installation
@@ -112,7 +112,7 @@ function Jumbotron() {
               fontWeight="600"
               marginBottom="30px"
             >
-              3. Sign Up
+              3. Gain Access
             </Text>
             <Text size="17px" font="Poppins Regular">
               You’re all set! Manage/setup smart airbnb and self-checkin
