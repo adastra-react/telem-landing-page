@@ -377,7 +377,7 @@
 
 @media only screen and (max-width: 614px) {
   .landing-page-tagline {
-    width: calc(100% - 40px);
+    width: calc(100% - 32px);
   }
 
   .landing-page-cont {
@@ -388,12 +388,26 @@
     display: none;
   }
 
+  .landing-section-main-text-cont,
+  .early-access-info-cont,
+  .landing-section-secondary-text,
+  .landing-section-feature-list,
+  .landing-section-proof-grid,
+  .landing-page-form-shell {
+    max-width: none;
+    min-width: 0;
+  }
+
   .landing-section-main-text {
     font-size: 44px;
+    line-height: 1;
+    overflow-wrap: anywhere;
   }
 
   .landing-section-secondary-text {
     font-size: 17px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
   }
 
   .landing-section-feature-list {
@@ -417,6 +431,13 @@
   .landing-page-form-shell {
     padding: 18px;
     border-radius: 24px;
+  }
+
+  .landing-section-proof-card,
+  .landing-page-form-header,
+  .landing-page-input-container,
+  .input__wrap {
+    min-width: 0;
   }
 
   .spline-wrapper {
@@ -446,11 +467,11 @@
 
 @media only screen and (max-width: 420px) {
   .landing-page-tagline {
-    width: calc(100% - 24px);
+    width: calc(100% - 20px);
   }
 
   .landing-section-main-text {
-    font-size: 38px;
+    font-size: 36px;
   }
 
   .landing-section-secondary-text {
