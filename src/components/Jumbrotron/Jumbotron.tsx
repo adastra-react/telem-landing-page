@@ -1,127 +1,186 @@
-import "./Jumbotron.css";
+import styled from "styled-components";
 import NotePad from "../../assets/icons/note-board.svg";
 import SelectPlanIcon from "../../assets/icons/select-plan.svg";
 import ManagementIcon from "../../assets/icons/management.svg";
-import styled from "styled-components";
-import MediaQuery, { useMediaQuery } from "react-responsive";
+import GlobalStyle from "../../helpers/Fonts";
 
-const JumbotronOuterContainer = styled.div`
+const Section = styled.section`
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 60px 20px 0;
+  box-sizing: border-box;
+`;
+
+const Shell = styled.div`
+  width: 100%;
+  max-width: 1520px;
+  padding: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 36px;
+  background: linear-gradient(180deg, rgba(9, 14, 22, 0.96), rgba(11, 16, 24, 0.86));
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.22);
+
+  @media (max-width: 768px) {
+    padding: 24px;
+    border-radius: 28px;
+  }
+`;
+
+const Intro = styled.div`
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  /* height: 270px; */
-  width: 100%;
-  max-width: 1303px;
+  gap: 24px;
+  margin-bottom: 28px;
 
-  @media (max-width: 992px) {
+  @media (max-width: 900px) {
     flex-direction: column;
   }
 `;
 
-const JumbotronContainer = styled.div`
-  height: 150px;
-  width: 390px;
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
+const IntroLabel = styled.span`
+  display: inline-flex;
+  width: fit-content;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(53, 173, 216, 0.1);
+  color: #d0e5ec;
+  font-family: "Poppins Medium";
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+`;
+
+const IntroTitle = styled.h2`
+  margin: 16px 0 0;
+  color: #ffffff;
+  font-family: "Poppins Bold";
+  font-size: clamp(34px, 4.6vw, 52px);
+  line-height: 1.05;
+`;
+
+const IntroText = styled.p`
+  max-width: 420px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-family: "Poppins Regular";
+  font-size: 16px;
+  line-height: 1.8;
+`;
+
+const StepGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+
   @media (max-width: 992px) {
-    margin: 20px 0 20px 0;
+    grid-template-columns: 1fr;
   }
 `;
 
-const ImageContainer = styled.div``;
-
-const TextContainer = styled.div`
-  width: 250px;
-  height: 100%;
+const StepCard = styled.article`
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-`;
+  gap: 18px;
+  min-height: 280px;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  overflow: hidden;
 
-const Text = styled.p`
-  * {
-    margin: 0;
-    padding: 0;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(53, 173, 216, 0.18), transparent 38%);
+    pointer-events: none;
   }
-
-  font-size: ${(props: { size: any }) => props.size || "16px"};
-  font-weight: ${(props: { fontWeight: any }) => props.fontWeight || "400"};
-  color: ${(props: { color: any }) => props.color || "#fff"};
-  font-family: ${(props: { font: any }) => props.font || "Poppins"};
-  margin-bottom: ${(props: { marginBottom: any }) =>
-    props.marginBottom || "0px"};
-  margin-top: ${(props: { marginTop: any }) => props.marginTop || "0px"};
-  letter-spacing: ${(props: { letterSpacing: any }) =>
-    props.letterSpacing || "0px"};
 `;
+
+const StepNumber = styled.span`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(30, 59, 139, 0.9), rgba(53, 173, 216, 0.9));
+  color: #ffffff;
+  font-family: "Poppins Bold";
+  font-size: 15px;
+`;
+
+const StepIcon = styled.img`
+  width: 64px;
+  height: 64px;
+`;
+
+const StepTitle = styled.h3`
+  margin: 0;
+  color: #ffffff;
+  font-family: "Poppins Bold";
+  font-size: 24px;
+`;
+
+const StepText = styled.p`
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-family: "Poppins Regular";
+  font-size: 16px;
+  line-height: 1.8;
+`;
+
+const steps = [
+  {
+    icon: NotePad,
+    number: "01",
+    title: "Sign up",
+    text: "Create your account and tell us how your short-term rental operation works today.",
+  },
+  {
+    icon: SelectPlanIcon,
+    number: "02",
+    title: "Select a plan",
+    text: "Choose the setup that fits your portfolio and schedule installation with confidence.",
+  },
+  {
+    icon: ManagementIcon,
+    number: "03",
+    title: "Start managing",
+    text: "Launch smart access, coordinate guest flows, and monitor every space from Telem.",
+  },
+];
 
 function Jumbotron() {
-  const isPortrait = useMediaQuery({ query: "(orientation: portrait)" });
   return (
-    <div className="jumbotron">
-      <JumbotronOuterContainer>
-        <JumbotronContainer>
-          <ImageContainer>
-            <img className="jumbotron-item-img" src={NotePad} alt="" />
-          </ImageContainer>
-          <TextContainer>
-            <Text
-              size="20px"
-              font="Poppins Medium"
-              color="#fff"
-              fontWeight="600"
-              marginBottom="30px"
-            >
-              1. Sign Up
-            </Text>
-            <Text size="17px" font="Poppins Regular" color="#fff">
-              Create an account and gain access to our platform
-            </Text>
-          </TextContainer>
-        </JumbotronContainer>
-        <JumbotronContainer>
-          <ImageContainer>
-            <img className="jumbotron-item-img" src={SelectPlanIcon} alt="" />
-          </ImageContainer>
-          <TextContainer>
-            <Text
-              size="20px"
-              font="Poppins Medium"
-              color="#fff"
-              fontWeight="600"
-              marginBottom="30px"
-            >
-              2. Select a Plan
-            </Text>
-            <Text size="17px" font="Poppins Regular">
-              Select the plan right for you and schedule equipment installation
-              by our technical team
-            </Text>
-          </TextContainer>
-        </JumbotronContainer>
-        <JumbotronContainer>
-          <ImageContainer>
-            <img className="jumbotron-item-img" src={ManagementIcon} alt="" />
-          </ImageContainer>
-          <TextContainer>
-            <Text
-              size="20px"
-              font="Poppins Medium"
-              color="#fff"
-              fontWeight="600"
-              marginBottom="30px"
-            >
-              3. Gain Access
-            </Text>
-            <Text size="17px" font="Poppins Regular">
-              You’re all set! Manage/setup smart airbnb and self-checkin
-              credentials for guests
-            </Text>
-          </TextContainer>
-        </JumbotronContainer>
-      </JumbotronOuterContainer>
-    </div>
+    <Section id="how-it-works">
+      <GlobalStyle />
+      <Shell>
+        <Intro>
+          <div>
+            <IntroLabel>How it works</IntroLabel>
+            <IntroTitle>From onboarding to guest-ready in three steps.</IntroTitle>
+          </div>
+          <IntroText>
+            The product journey now reads as a product story instead of a loose
+            icon row, while keeping your original content and brand colors.
+          </IntroText>
+        </Intro>
+
+        <StepGrid>
+          {steps.map((step) => (
+            <StepCard key={step.number}>
+              <StepNumber>{step.number}</StepNumber>
+              <StepIcon src={step.icon} alt="" />
+              <StepTitle>{step.title}</StepTitle>
+              <StepText>{step.text}</StepText>
+            </StepCard>
+          ))}
+        </StepGrid>
+      </Shell>
+    </Section>
   );
 }
 

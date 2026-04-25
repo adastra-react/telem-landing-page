@@ -1,24 +1,28 @@
 import React from 'react'
 import './Footer.css'
 import Logo from '../../assets/images/SVG/logo-outline.svg';
-import Blob from '../../assets/images/SVG/blob.svg';
 import GitHubLogo from '../../assets/images/SVG/github-logo.svg';
 import TwitterLogo from '../../assets/images/SVG/twitter-logo.svg';
 import InstagramLogo from '../../assets/images/SVG/instagram-logo.svg';
 import LinkedInLogo from '../../assets/images/SVG/linkedin-logo.svg';
-import styled from  'styled-components';
-
-const FooterBottom = styled.div`
-
-`
 
 function Footer() {
   return (
     <div className='footer'>
         <div className='footer-container'>
             <div className="top-footer-section">
-                <div className="footer-top-section-container">
-                    <img className='footer-img' src={Logo} />
+                <div className="footer-brand-column">
+                    <div className="footer-brand-mark">
+                        <img className='footer-img' src={Logo} alt="Telem logo" />
+                        <div>
+                            <span className="footer-pill">Smart hosting platform</span>
+                            <h2 className="footer-brand-title">Modern tools for calmer guest operations.</h2>
+                        </div>
+                    </div>
+                    <p className="footer-brand-copy">
+                        Telem brings together self check-ins, guest access, and operational visibility
+                        in one clean experience for short-term rental teams.
+                    </p>
                 </div>
                 <div className="footer-top-section-container">
                     <h2>Resources</h2>
@@ -38,6 +42,9 @@ function Footer() {
                 </div>
             </div>
             <div className="bottom-footer-section">
+                <div className="footer-bottom-section-container footer-bottom-copy">
+                    <p>Designed for premium stays and confident operators.</p>
+                </div>
                 <div className="footer-bottom-section-container footer-icon-container">
                     <img src={GitHubLogo} alt="" />
                     <img src={TwitterLogo} alt="" />

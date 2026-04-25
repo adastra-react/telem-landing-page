@@ -4,155 +4,176 @@ import Flow from "../../assets/icons/Flow.svg";
 import GroupeIcon from "../../assets/icons/Group.svg";
 import GlobalStyle from "../../helpers/Fonts";
 
-const CaseSection = styled.section`
+const Section = styled.section`
   display: grid;
   place-items: center;
   width: 100%;
-  /* margin-top: 200px; */
-  /* background-color: red; */
-  /* height: 30px; */
-
-  * {
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
-  }
+  padding: 110px 20px 0;
+  box-sizing: border-box;
 `;
 
-const HeaderText = styled.h1`
-  font-size: ${(props) => props.size || "16px"};
-  font-weight: ${(props) => props.weight || "400"};
-  color: ${(props) => props.color || "#fff"};
-  font-family: ${(props) => props.font || "Poppins"};
-  margin-bottom: ${(props) => props.marginBottom || "0px"};
-  letter-spacing: ${(props) => props.letterSpacing || "0px"};
-  opacity: ${(props) => props.opacity || "1"};
-`;
-
-const Text = styled.p`
-  font-size: ${(props) => props.size || "16px"};
-  font-weight: ${(props) => props.weight || "400"};
-  color: ${(props) => props.color || "#fff"};
-  font-family: ${(props) => props.font || "Poppins"};
-  margin-bottom: ${(props) => props.marginBottom || "0px"};
-  letter-spacing: ${(props) => props.letterSpacing || "0px"};
-  opacity: ${(props) => props.opacity || "1"};
-
-  @media only screen and (max-width: 614px) {
-    font-size: 12px;
-  }
-`;
-
-const TextSection = styled.div``;
-
-const CardContainer = styled.div`
-  display: grid;
-  place-items: center;
+const Shell = styled.div`
   width: 100%;
-  /* background-color: blue; */
+  max-width: 1520px;
 `;
 
-const CardInnerContainer = styled.div`
+const Intro = styled.div`
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  max-width: 1303px;
-  height: 250px;
-  /* background-color: red; */
+  gap: 24px;
+  align-items: flex-end;
+  margin-bottom: 34px;
 
-  @media only screen and (max-width: 1330px) {
+  @media (max-width: 900px) {
     flex-direction: column;
-    height: 500px;
-    padding: 0 40px;
-  }
-
-  @media only screen and (max-width: 614px) {
-    height: 390px;
+    align-items: flex-start;
   }
 `;
 
-const Card = styled.div`
-  width: 400px;
-  height: 130px;
-  background-color: red;
-  border-radius: 9px;
-  background-color: ${(props) => props.backgroundColor || "#0A0A0A"};
+const IntroLabel = styled.span`
+  display: inline-flex;
+  width: fit-content;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(53, 173, 216, 0.1);
+  color: #d0e5ec;
+  font-family: "Poppins Medium";
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+`;
+
+const IntroTitle = styled.h2`
+  margin: 16px 0 0;
+  color: #ffffff;
+  font-family: "Poppins Bold";
+  font-size: clamp(34px, 4.6vw, 52px);
+  line-height: 1.06;
+`;
+
+const IntroText = styled.p`
+  max-width: 420px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-family: "Poppins Regular";
+  font-size: 16px;
+  line-height: 1.8;
+`;
+
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const Card = styled.article`
+  position: relative;
   display: flex;
-  justify-content: space-evenly;
-  flex-direction: row;
-  align-items: center;
-  /* padding: 0 40px; */
+  flex-direction: column;
+  gap: 18px;
+  min-height: 280px;
+  padding: 28px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: ${(props) =>
+    props.$muted
+      ? "linear-gradient(180deg, rgba(20, 20, 20, 0.94), rgba(16, 16, 16, 0.82))"
+      : "linear-gradient(180deg, rgba(11, 16, 24, 0.96), rgba(10, 15, 24, 0.84))"};
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
 
-  @media only screen and (max-width: 614px) {
-    height: 100px;
-    width: 100%;
-    display: flex;
-    justify-content: space-evenly;
-    flex-direction: row;
-    align-items: center;
-    padding: 5px;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(53, 173, 216, 0.15), transparent 36%);
+    pointer-events: none;
   }
 `;
 
-const CardTextContainer = styled.div`
-    width: 250px;
-    padding: 0;
-
-    @media only screen and (max-width: 614px) {
-    width: 180px;
-  }
-`
+const CardIndex = styled.span`
+  color: rgba(53, 173, 216, 0.9);
+  font-family: "Poppins Medium";
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+`;
 
 const CardIcon = styled.img`
-  width: 50px;
-  height: 50px;
-  font-family: ${(props) => props.font || "Poppins"};
-
-  @media only screen and (max-width: 614px) {
-    width: 30px;
-    height: 30px;
-  }
+  width: 56px;
+  height: 56px;
 `;
+
+const CardTitle = styled.h3`
+  margin: 0;
+  color: #ffffff;
+  font-family: "Poppins Bold";
+  font-size: 24px;
+`;
+
+const CardText = styled.p`
+  margin: 0;
+  color: ${(props) =>
+    props.$muted ? "rgba(255, 255, 255, 0.48)" : "rgba(255, 255, 255, 0.68)"};
+  font-family: "Poppins Regular";
+  font-size: 16px;
+  line-height: 1.8;
+`;
+
+const useCases = [
+  {
+    index: "01",
+    title: "Property management",
+    text: "Manage Airbnb properties from the dashboard with a clearer operational overview.",
+    icon: HomeIcon,
+  },
+  {
+    index: "02",
+    title: "Self check-in",
+    text: "Create fully managed self check-in experiences that feel smooth for every guest.",
+    icon: GroupeIcon,
+  },
+  {
+    index: "03",
+    title: "Workflows",
+    text: "Automated workflows are on the roadmap and staged to expand what operators can coordinate.",
+    icon: Flow,
+    muted: true,
+  },
+];
 
 function CasesSection() {
   return (
-    <CaseSection>
+    <Section id="use-cases">
       <GlobalStyle />
-      <TextSection>
-        <HeaderText size="48px" font="Poppins Bold">
-          Use Cases
-        </HeaderText>
-      </TextSection>
-      <CardContainer>
-        <CardInnerContainer>
-          <Card>
-            <CardIcon src={HomeIcon} />
-            <CardTextContainer>
-              <Text font="Poppins Regular" size="18px">
-                Manage Airbnb properties from our dashboard
-              </Text>
-            </CardTextContainer>
-          </Card>
-          <Card>
-            <CardIcon src={GroupeIcon} />
-            <CardTextContainer>
-              <Text font="Poppins Regular" size="18px">
-                Create fully manged self checkin for your guests
-              </Text>
-            </CardTextContainer>
-          </Card>
-          <Card backgroundColor="#1E1E1E">
-            <CardIcon src={Flow} />
-            <CardTextContainer>
-              <Text font="Poppins Regular" size="18px" opacity=".5">
-                Workflows (Coming Soon!)
-              </Text>
-            </CardTextContainer>
-          </Card>
-        </CardInnerContainer>
-      </CardContainer>
-    </CaseSection>
+      <Shell>
+        <Intro>
+          <div>
+            <IntroLabel>Use cases</IntroLabel>
+            <IntroTitle>Built for hosts, operators, and every stay in between.</IntroTitle>
+          </div>
+          <IntroText>
+            These cards now read like product capabilities instead of simple callouts,
+            which helps the landing page feel more current and more deliberate.
+          </IntroText>
+        </Intro>
+
+        <Grid>
+          {useCases.map((useCase) => (
+            <Card key={useCase.index} $muted={useCase.muted}>
+              <CardIndex>{useCase.index}</CardIndex>
+              <CardIcon src={useCase.icon} alt="" />
+              <CardTitle>{useCase.title}</CardTitle>
+              <CardText $muted={useCase.muted}>{useCase.text}</CardText>
+            </Card>
+          ))}
+        </Grid>
+      </Shell>
+    </Section>
   );
 }
 

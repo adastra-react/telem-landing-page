@@ -29,3 +29,13 @@ declare module "*.css" {
   const content: Record<string, string>;
   export default content;
 }
+
+declare module "*.ttf" {
+  const src: string;
+  export default src;
+}
+
+declare module "*.otf" {
+  const src: string;
+  export default src;
+}

@@ -14,26 +14,52 @@
   }
 
 .header{
-    /* background-color: #000; */
+    position: sticky;
+    top: 16px;
+    z-index: 30;
     display: flex;
     justify-content: space-between;
-    padding: 3em 3em;
+    width: min(1520px, calc(100% - 24px));
+    margin: 20px auto 0;
+    padding: 18px 26px;
     align-items: center;
-    height: 60px;
+    min-height: 72px;
+    gap: 20px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    background: rgba(7, 11, 18, 0.72);
+    backdrop-filter: blur(22px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
 }
 
 .logo-text{
     font-size: 25px;
-    /* letter-spacing: 1px; */
     font-family: 'Poppins-Bold';
     color: #fff;
+    margin: 0;
+    line-height: 1;
+}
+
+.logo-kicker{
+    font-family: 'Inter-Regular';
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(208, 229, 236, 0.68);
+}
+
+.logo-copy{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
 .logo-cont{
     display: flex;
     justify-content:space-between;
-    align-items:baseline;
-    width: 120px;
+    align-items:center;
+    gap: 14px;
 }
 
 .logo-img{
@@ -41,16 +67,43 @@
     width: 55px;
 }
 
+.header-nav{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    margin-left: auto;
+}
+
+.header-nav a{
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    font-family: 'Inter-Regular';
+    font-size: 15px;
+    transition: color 0.25s ease;
+}
+
+.header-nav a:hover{
+    color: #ffffff;
+}
+
+.header-actions{
+    display: flex;
+    align-items: center;
+}
+
 .early-access-button{
     background-image:   linear-gradient(to right, #1E3B8B 0%, #36ADD8 51%, #1E3B8B 100%);
     color: #fff;
     font-weight: bold;
     border-radius: 10px;
-    padding: 13px 13px;
+    padding: 14px 18px;
     border: none;
     font-family: 'Poppins-Bold';
     transition: 0.8s;
     background-size: 200% auto;
+    box-shadow: 0 12px 30px rgba(30, 59, 139, 0.35);
+    cursor: pointer;
 }
 
 .early-access-button:hover{
@@ -59,10 +112,44 @@
 
 @media only screen and (max-width: 1163px) {
     .header{
-        display: flex;
+        width: calc(100% - 32px);
+        padding: 18px;
+        gap: 16px;
+    }
+
+    .header-nav{
+        gap: 18px;
+    }
+}
+
+@media only screen and (max-width: 614px) {
+    .header{
+        flex-wrap: wrap;
+        top: 12px;
+        margin-top: 12px;
+    }
+
+    .logo-cont{
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .header-nav{
+        order: 3;
+        width: 100%;
         justify-content: space-between;
-        padding: 20px 20px;
-        align-items: center;
-        height: 60px;
+        gap: 12px;
+    }
+
+    .header-nav a{
+        font-size: 13px;
+    }
+
+    .early-access-button{
+        width: 100%;
+    }
+
+    .header-actions{
+        width: 100%;
     }
 }

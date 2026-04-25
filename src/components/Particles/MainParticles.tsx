@@ -1,43 +1,17 @@
 import React from 'react';
 import Particles from 'react-tsparticles';
 import './MainParticles.css';
-// import { loadFull } from "tsparticles";
 
 function MainParticles() {
-
-  const particlesInit = async (main:any) => {
-    console.log(main);
-
-    // you can initialize the tsParticles instance (main) here, adding custom shapes or presets
-    // this loads the tsparticles package bundle, it's the easiest method for getting everything ready
-    // starting from v2 you can add only the features you need reducing the bundle size
-    // await loadFull(main);
-  };
-
-  const particlesLoaded = (container:any) => {
-    console.log(container);
-  };
-
   return (
     <div className='particles'>
          <Particles id="tsparticles"
-          // init={particlesInit}
-          // loaded={particlesLoaded}
         options={{
-        // background: {
-        //   color: {
-        //     value: "#0d47a1",
-        //   },
-        // },
         fpsLimit: 120,
         interactivity: {
           events: {
-            onClick: {
-              enable: true,
-              mode: "attract",
-            },
             onHover: {
-              enable: true,
+              enable: false,
               mode: "connect",
             },
             resize: true,

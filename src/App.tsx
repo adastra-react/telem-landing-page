@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter as Router, Link, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import HomePage from "./pages/HomePage/HomePage";
 import EarlyAccess from "./pages/EarlyAccess/EarlyAccess";
 import Success from "./pages/EarlyAccess/Success";

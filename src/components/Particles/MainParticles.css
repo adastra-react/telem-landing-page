@@ -1,14 +1,14 @@
-#tsparticles {
-    height: 100%;
-    width: 20%;
-    position: relative;
-    z-index: -10 !important;
-    top: 0;
-    opacity: 0.6;
+.particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
 }
 
-@media only screen and (max-width: 1268px) {
-    #tsparticles{
-        display: none !important;
-    }
-  }
+#tsparticles {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    inset: 0;
+    opacity: 0.45;
+}

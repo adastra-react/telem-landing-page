@@ -1,306 +1,333 @@
-import { useState, useEffect, useRef } from 'react';
-import styled from 'styled-components';
-import { useParallax, useParallaxController, Parallax } from 'react-scroll-parallax';
-import IphoneMockup1 from '../../assets/Mockups/iPhone 13 Pro Max_iphone13promaxgold_portrait.png';
-import IphoneMockup2 from '../../assets/Mockups/iPhone 13 Pro Max-1_iphone13promaxgold_portrait.png';
-import IphoneMockup3 from '../../assets/Mockups/iPhone 13 Pro Max-devices_iphone13promaxgold_portrait.png';
-import DashMock1 from '../../assets/Mockups/Houses-1.png';
-import DashMock2 from '../../assets/Mockups/Houses.png';
-// import DashImg from '../../assets/images/dashboard/dash_houses.png';
-import GlobalStyle from '../../helpers/Fonts';
+import styled from "styled-components";
+import IphoneMockup1 from "../../assets/Mockups/iPhone 13 Pro Max_iphone13promaxgold_portrait.png";
+import IphoneMockup3 from "../../assets/Mockups/iPhone 13 Pro Max-devices_iphone13promaxgold_portrait.png";
+import DashMock1 from "../../assets/Mockups/Houses-1.png";
+import DashMock2 from "../../assets/Mockups/Houses.png";
+import GlobalStyle from "../../helpers/Fonts";
 
-const ParallaxSection = styled.div`
-    display: flex;
-    justify-content: center;
-    align-items: center;
+const Section = styled.section`
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 110px 20px 0;
+  box-sizing: border-box;
 `;
 
-const InnerParallaxSection = styled.div`
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    /* align-items: center; */
-    /* background-color: #F5F5F5; */
-    /* height: 179vh; */
-    /* padding: 100px 0 0px 0; */
-    /* padding: 0; */
-    width: 100%;
-    max-width: 1303px;
-    padding: 0 20px;
+const Shell = styled.div`
+  width: 100%;
+  max-width: 1520px;
 `;
 
-////////////////////////////////////////////
-////       Left Parallax Section       /////
-////////////////////////////////////////////
-const InnerParallaxSectionContainer = styled.div`
-  /* 
-    Note: The ImageSection needs to have a larger height value than
-    InnerParallaxSectionLeft
-   */
+const SectionIntro = styled.div`
   display: flex;
-  margin-bottom: ${props => props.marginBottom};
-  /* align-items: center; */
-  height: ${props => props.height};
-  /* padding: 0px; */
-  width: 100%;
-  top: 0; 
-  /* transition: top 0.3s ease-in-out; */
-  @media(max-height: 1120px) {
-    /* padding: 90px 0; */
-  }
+  justify-content: space-between;
+  gap: 28px;
+  align-items: flex-end;
+  margin-bottom: 34px;
 
-  @media only screen and (max-width: 1328px) {
-    display: flex;
+  @media (max-width: 900px) {
     flex-direction: column;
-    height: 1000px;
-    margin: 0;
-    text-align: center;
-    margin-bottom: 100px;
-    /* padding: 20px; */
-    /* width: 100%; */
-  }
-  @media only screen and (max-width: 614px) {
-    margin-bottom: 0;
-  }
-`
-
-const TextSection = styled.div`
-  /* display: flex;
-  flex-direction: column;
-  justify-content: space-between; */
-  width: 100%;
-  overflow-wrap: break-word;
-  padding-right: 120px;
-  /* border-bottom: 1px solid black; */
-  /* background-color: blue; */
-  @media only screen and (max-width: 1328px) {
-    padding: 0;
+    align-items: flex-start;
   }
 `;
 
-const Text = styled.p`
-  font-size:  ${props => props.size || '16px'};
-  font-weight: ${props => props.weight || '400'};
-  color: ${props => props.color || '#fff'};
-  font-family: ${props => props.font || 'Poppins'};
-  margin-top: ${props => props.marginTop || '0px'};
-  margin-bottom: ${props => props.marginBottom || '0px'};
-  letter-spacing: ${props => props.letterSpacing || '0px'};
+const IntroLabel = styled.span`
+  display: inline-flex;
+  width: fit-content;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(53, 173, 216, 0.1);
+  color: #d0e5ec;
+  font-family: "Poppins Medium";
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+`;
 
-  @media only screen and (max-width: 1328px) {
-    padding: 0;
-    margin-top: 0;
+const IntroTitle = styled.h2`
+  margin: 16px 0 0;
+  color: #ffffff;
+  font-family: "Poppins Bold";
+  font-size: clamp(34px, 4.6vw, 52px);
+  line-height: 1.04;
+  max-width: 720px;
+`;
+
+const IntroText = styled.p`
+  max-width: 420px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-family: "Poppins Regular";
+  font-size: 16px;
+  line-height: 1.8;
+`;
+
+const FeatureStack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+`;
+
+const FeatureCard = styled.article`
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 32px;
+  align-items: center;
+  padding: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 36px;
+  background: linear-gradient(180deg, rgba(8, 13, 20, 0.96), rgba(10, 15, 24, 0.84));
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.22);
+
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr;
   }
 
-  @media only screen and (max-width: 614px) {
-    margin-bottom: 30px;
+  @media (max-width: 768px) {
+    padding: 22px;
+    border-radius: 28px;
   }
-`
-////////////////////////////////////////////
-////       Left Parallax Section       /////
-////////////////////////////////////////////
+`;
 
+const FeatureContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+`;
 
-////////////////////////////////////////////
-////      Right Parallax Section       /////
-////////////////////////////////////////////
+const FeatureLabel = styled.span`
+  color: rgba(53, 173, 216, 0.92);
+  font-family: "Poppins Medium";
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+`;
 
-const ImageSection = styled.div`
-  width: 100%;
+const FeatureTitle = styled.h3`
+  margin: 0;
+  color: #ffffff;
+  font-family: "Poppins Bold";
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.08;
+`;
+
+const FeatureMeta = styled.p`
+  margin: 0;
+  color: #d0e5ec;
+  font-family: "Poppins SemiBold";
+  font-size: 18px;
+`;
+
+const FeatureText = styled.p`
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-family: "Poppins Regular";
+  font-size: 16px;
+  line-height: 1.85;
+`;
+
+const FeatureList = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+`;
+
+const FeaturePill = styled.span`
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  font-family: "Poppins Regular";
+  font-size: 14px;
+`;
+
+const FeatureVisual = styled.div`
   position: relative;
-  /* > div{
-    scroll-snap-align: start;
-  } */
+  min-height: 500px;
+  border-radius: 32px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top, rgba(53, 173, 216, 0.18), transparent 40%),
+    linear-gradient(180deg, rgba(11, 16, 25, 0.9), rgba(6, 11, 18, 0.84));
 
-  height: 100%;
-
-  @media(max-height: 1120px) {
-    /* height: 100vh; */
+  @media (max-width: 614px) {
+    min-height: 360px;
   }
-`
+`;
 
-const SmImage = styled.img`
-  
-`
-
-const Image = styled.img`
-  width: ${props => props.width};
-  left: ${props => props.left};
-  right: ${props => props.right};
-  top: ${props => props.top};
-  bottom: ${props => props.bottom};
-  z-index: ${props => props.zIndex || '0'};
+const PhoneFrame = styled.div`
   position: absolute;
-  margin: 0;
-  padding: 0;
+  inset: 24px 28px 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(18px, 4vw, 42px);
+  z-index: 1;
+`;
 
-  @media only screen and (max-width: 1328px) {
-    z-index: 0;
-    position: absolute;
-    /* width: 100%; */
+const PhoneImage = styled.img`
+  position: relative;
+  width: min(42%, 210px);
+  max-height: 100%;
+  object-fit: contain;
+  z-index: ${(props) => props.$layer || 1};
+  transform: ${(props) =>
+    props.$variant === "front"
+      ? "translateY(8px)"
+      : "translateY(-10px)"};
+
+  @media (max-width: 614px) {
+    width: min(44%, 170px);
   }
+`;
 
-  @media only screen and (max-width: 614px) {
-    z-index: 0;
-    position: absolute;
-    width: 70%;
+const DashboardFrame = styled.div`
+  position: absolute;
+  inset: 18px 22px 20px;
+  z-index: 1;
+`;
+
+const DashboardImage = styled.img`
+  position: absolute;
+  width: ${(props) =>
+    props.$variant === "front" ? "min(72%, 420px)" : "min(66%, 390px)"};
+  border-radius: 22px;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.24);
+  ${(props) =>
+    props.$variant === "front"
+      ? `
+        left: 6%;
+        bottom: 10px;
+        z-index: 2;
+      `
+      : `
+        right: 4%;
+        top: 56px;
+        z-index: 1;
+      `}
+
+  @media (max-width: 614px) {
+    width: ${(props) =>
+      props.$variant === "front" ? "74%" : "68%"};
+    ${(props) =>
+      props.$variant === "front"
+        ? `
+          left: 4%;
+          bottom: 6px;
+        `
+        : `
+          right: 2%;
+          top: 50px;
+        `}
   }
-`
+`;
 
-const DashImg = styled.img`
-  width: ${props => props.width};
-  left: ${props => props.left};
-  right: ${props => props.right};
-  top: ${props => props.top};
-  bottom: ${props => props.bottom};
-  z-index: ${props => props.zIndex || '0'};
-  position: static;
-  margin: 0;
-  padding: 0;
-
-  @media only screen and (max-width: 1328px) {
-    z-index: 0;
-    position: absolute;
-    /* width: 100%; */
-  }
-
-  @media only screen and (max-width: 614px) {
-    z-index: 0;
-    position: static;
-    width: 100%;
-  }
-`
-
-////////////////////////////////////////////
-////      Right Parallax Section       /////
-////////////////////////////////////////////
+const FloatingBadge = styled.div`
+  position: absolute;
+  z-index: 5;
+  padding: 12px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(7, 11, 18, 0.78);
+  color: #ffffff;
+  font-family: "Poppins Regular";
+  font-size: 13px;
+  backdrop-filter: blur(14px);
+`;
 
 function ParallaxSections() {
-  // const { ref: ImgRef1 } = useParallax({ speed: 40 });
-  // const { ref: ImgRef2 } = useParallax({ speed: 10 });
-  // const { ref: ImgRef3 } = useParallax({ speed: 50 });
-  // const { ref: ImgRef4 } = useParallax({ speed: 30 });
-  // const { ref: ImgRef5 } = useParallax({ speed: 50 });
-  // const { red: ScrollPosition } = useRef(0);
-  
-  const parallaxController = useParallaxController();
-
-  const [replay, setReplay] = useState(true);
-
   return (
-    <ParallaxSection>
+    <Section>
       <GlobalStyle />
-        <InnerParallaxSection>
-          <InnerParallaxSectionContainer 
-            height="500px"
-            marginBottom={"300px"}
-           >
-            <TextSection className="text-section">
-              <Text
-                marginTop="150px"
-                size="48px"
-                weight="700"
-                color="#fff"
-                marginBottom="30px"
-                font="Poppins Bold"
-                className="heading1"
-              >
-                Mobile App
-              </Text>
-              <Text
-                size="20px"
-                font="Poppins SemiBold"
-                marginBottom="10px"
-                letterSpacing="-0.5px"
-              >
-                Telem mobile app<span style={{margin:"0 7px"}} > • </span>Multi space access
-              </Text>
-              <Text
-                size="16px"
-                font="Poppins Regular"
-                // marginBottom="230px"
-              >
-                Securely connects with Telem management dashboard to easily manage devices.
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum atque eos sequi dolor expedita quibusdam voluptates, vitae accusamus necessitatibus delectus! Cumque ullam, tenetur rerum porro corrupti placeat adipisci soluta neque voluptate maiores ab, fuga molestias dolores aperiam praesentium, temporibus iusto!
-              </Text>
-            </TextSection>
-            <ImageSection>
-              <Image 
-                width={"336px"} 
-                top={"0px"}
-                right={"0px"}
-                zIndex={"1"}
-                src={IphoneMockup1} 
-                alt="" 
-              />
-              <Image 
-                width={"336px"} 
-                left={"0px"}
-                top={"0"}
-                zIndex={"10"}
-                src={IphoneMockup3} 
-                alt=""
-              />
-            </ImageSection>
-          </InnerParallaxSectionContainer>
-          <InnerParallaxSectionContainer
-            height="500px"
-            marginBottom={"300px"} 
-          >
-             <TextSection>
-              <Text
-                size="48px"
-                weight="700"
-                color="#fff"
-                marginTop="100px"
-                marginBottom="30px"
-                font="Poppins Bold"
-              >
-                Dashboard
-              </Text>
-              <Text
-                size="20px"
-                font="Poppins SemiBold"
-                marginBottom="10px"
-                letterSpacing="-0.5px"
-              >
-                Telem web dashboard<span style={{margin:"0 7px"}} > • </span>Multi space monitoring
-              </Text>
-              <Text
-                size="16px"
-                font="Poppins Regular"
-                marginBottom="230px"
-              >
-                Telem management dashboard to easily manage all devices.
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Deleniti ex, iure quaerat rerum dolores, 
-                vero iusto ad soluta aspernatur magnam hic? Fugiat consectetur voluptas aperiam architecto delectus
-                 quidem id aliquid, expedita, omnis magni sit assumenda unde
-                 voluptatem, ratione officiis? Provident.
-              </Text>
-            </TextSection>
-            <ImageSection className="image-section">
-              <DashImg 
-                width={"550px"}
-                left={"0px"}
-                bottom={"0px"}
-                zIndex={"10"}
-                src={DashMock1} 
-                alt="" 
-              /> 
+      <Shell>
+        <SectionIntro>
+          <div>
+            <IntroLabel>Platform experience</IntroLabel>
+            <IntroTitle>
+              A mobile-first guest journey backed by a confident operations hub.
+            </IntroTitle>
+          </div>
+          <IntroText>
+            The product sections now feel like premium product callouts while
+            still using your existing device renders, palette, and art direction.
+          </IntroText>
+        </SectionIntro>
 
-              <DashImg 
-                width={"500px"} 
-                top={"0px"}
-                right={"0px"}
-                zIndex={"1"}
-                src={DashMock2} 
-                alt="" 
-              />
-            </ImageSection>
-          </InnerParallaxSectionContainer>
-        </InnerParallaxSection>
-    </ParallaxSection>
-  )
+        <FeatureStack>
+          <FeatureCard>
+            <FeatureContent>
+              <FeatureLabel>Mobile app</FeatureLabel>
+              <FeatureTitle>Give guests a smoother arrival from the first tap.</FeatureTitle>
+              <FeatureMeta>Telem mobile app • Multi-space access</FeatureMeta>
+              <FeatureText>
+                A cleaner, guided mobile experience gives guests quick access to
+                entry details while keeping hosts in control behind the scenes.
+              </FeatureText>
+              <FeatureList>
+                <FeaturePill>Self check-in</FeaturePill>
+                <FeaturePill>Access credentials</FeaturePill>
+                <FeaturePill>Guest guidance</FeaturePill>
+              </FeatureList>
+            </FeatureContent>
+
+            <FeatureVisual>
+              <FloatingBadge style={{ top: 24, right: 24 }}>Mobile access live</FloatingBadge>
+              <FloatingBadge style={{ bottom: 22, left: 20 }}>Guest flow secured</FloatingBadge>
+              <PhoneFrame>
+                <PhoneImage
+                  src={IphoneMockup3}
+                  alt=""
+                  $variant="front"
+                  $layer={2}
+                />
+                <PhoneImage
+                  src={IphoneMockup1}
+                  alt=""
+                  $variant="back"
+                  $layer={1}
+                />
+              </PhoneFrame>
+            </FeatureVisual>
+          </FeatureCard>
+
+          <FeatureCard>
+            <FeatureContent>
+              <FeatureLabel>Dashboard</FeatureLabel>
+              <FeatureTitle>Monitor every property from a calmer control layer.</FeatureTitle>
+              <FeatureMeta>Telem web dashboard • Multi-space monitoring</FeatureMeta>
+              <FeatureText>
+                Hosts and operators can keep an eye on devices, spaces, and
+                access events in a dashboard designed to reduce friction and
+                make decisions faster.
+              </FeatureText>
+              <FeatureList>
+                <FeaturePill>Portfolio overview</FeaturePill>
+                <FeaturePill>Device monitoring</FeaturePill>
+                <FeaturePill>Operational clarity</FeaturePill>
+              </FeatureList>
+            </FeatureContent>
+
+            <FeatureVisual>
+              <FloatingBadge style={{ top: 20, left: 20 }}>Real-time monitoring</FloatingBadge>
+              <DashboardFrame>
+                <DashboardImage
+                  src={DashMock1}
+                  alt=""
+                  $variant="front"
+                />
+                <DashboardImage
+                  src={DashMock2}
+                  alt=""
+                  $variant="back"
+                />
+              </DashboardFrame>
+            </FeatureVisual>
+          </FeatureCard>
+        </FeatureStack>
+      </Shell>
+    </Section>
+  );
 }
 
-export default ParallaxSections
+export default ParallaxSections;

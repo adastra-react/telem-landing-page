@@ -1,3 +1,13 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
@@ -6,6 +16,11 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: #0d1118;
+  overflow-x: hidden;
+}
+
+[id] {
+  scroll-margin-top: 120px;
 }
 
 code {
@@ -26,7 +41,8 @@ code {
   display: none;
 }
 .swiper_container {
-  width: 420px;
+  width: 100%;
+  max-width: 500px;
   overflow: hidden;
 }
 .disclaimer {
@@ -69,7 +85,7 @@ code {
     margin: 0 auto;
   }
   .swiper_container {
-    height: 300px;
+    min-height: 180px;
   }
   .landing-page-input-container button {
     margin-left: 0 !important;
