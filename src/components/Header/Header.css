@@ -127,18 +127,23 @@
         flex-wrap: wrap;
         top: 12px;
         margin-top: 12px;
+        width: calc(100% - 20px);
+        padding: 16px;
+        border-radius: 20px;
     }
 
     .logo-cont{
         width: 100%;
         justify-content: flex-start;
+        gap: 12px;
     }
 
     .header-nav{
         order: 3;
         width: 100%;
-        justify-content: space-between;
-        gap: 12px;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 10px 16px;
     }
 
     .header-nav a{
@@ -151,5 +156,31 @@
 
     .header-actions{
         width: 100%;
+    }
+}
+
+@media only screen and (max-width: 420px) {
+    .logo-img{
+        width: 46px;
+        height: 46px;
+    }
+
+    .logo-text{
+        font-size: 22px;
+    }
+
+    .logo-kicker{
+        font-size: 10px;
+        letter-spacing: 0.14em;
+    }
+
+    .header-nav{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .early-access-button{
+        padding: 13px 16px;
     }
 }

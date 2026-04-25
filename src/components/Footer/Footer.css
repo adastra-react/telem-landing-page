@@ -172,5 +172,49 @@
 
     .footer-icon-container{
         width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+}
+
+@media only screen and (max-width: 420px) {
+    .footer{
+        padding: 0 12px 24px;
+    }
+
+    .footer-container{
+        padding: 18px;
+        border-radius: 22px;
+    }
+
+    .footer-brand-title{
+        font-size: 24px;
+    }
+
+    .footer-brand-copy{
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .footer-pill{
+        font-size: 11px;
+        letter-spacing: 0.12em;
+    }
+
+    .footer-img{
+        height: 64px;
+    }
+
+    .footer-top-section-container{
+        gap: 10px;
+    }
+
+    .footer-top-section-container > h2{
+        font-size: 17px;
+    }
+
+    .footer-top-section-container > p,
+    .footer-bottom-copy p{
+        font-size: 14px;
     }
 }

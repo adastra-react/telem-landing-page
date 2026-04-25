@@ -310,6 +310,10 @@ const ActionRow = styled.div`
   flex-wrap: wrap;
   gap: 14px;
   padding-top: 6px;
+
+  @media (max-width: 614px) {
+    flex-direction: column;
+  }
 `;
 
 const PrimaryButton = styled.button`
@@ -336,6 +340,10 @@ const PrimaryButton = styled.button`
     background-position: right center;
     transform: translateY(-1px);
   }
+
+  @media (max-width: 614px) {
+    width: 100%;
+  }
 `;
 
 const SecondaryButton = styled.button`
@@ -357,6 +365,10 @@ const SecondaryButton = styled.button`
     border-color: rgba(53, 173, 216, 0.35);
     background: rgba(53, 173, 216, 0.08);
   }
+
+  @media (max-width: 614px) {
+    width: 100%;
+  }
 `;
 
 const StatusPanel = styled.aside`
@@ -373,6 +385,11 @@ const StatusPanel = styled.aside`
   background:
     radial-gradient(circle at top, rgba(53, 173, 216, 0.16), transparent 38%),
     linear-gradient(180deg, rgba(11, 16, 25, 0.94), rgba(6, 11, 18, 0.86));
+
+  @media (max-width: 614px) {
+    padding: 22px;
+    border-radius: 26px;
+  }
 `;
 
 const StatusGlow = styled.div`
@@ -450,6 +467,10 @@ const StatusTitle = styled.h2`
   font-family: "Poppins-Bold";
   font-size: clamp(28px, 3vw, 36px);
   line-height: 1.08;
+
+  @media (max-width: 420px) {
+    font-size: 26px;
+  }
 `;
 
 const StatusList = styled.div`

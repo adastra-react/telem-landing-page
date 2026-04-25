@@ -698,6 +698,10 @@ const ActionRow = styled.div`
   flex-wrap: wrap;
   gap: 14px;
   padding-top: 18px;
+
+  @media (max-width: 614px) {
+    flex-direction: column;
+  }
 `;
 
 const buttonBase = `
@@ -718,6 +722,10 @@ const buttonBase = `
   &:disabled {
     opacity: 0.7;
     cursor: wait;
+  }
+
+  @media (max-width: 614px) {
+    width: 100%;
   }
 `;
 
@@ -785,6 +793,11 @@ const VisualPanel = styled.aside`
   background:
     radial-gradient(circle at top, rgba(53, 173, 216, 0.16), transparent 38%),
     linear-gradient(180deg, rgba(11, 16, 25, 0.94), rgba(6, 11, 18, 0.86));
+
+  @media (max-width: 614px) {
+    padding: 22px;
+    border-radius: 26px;
+  }
 `;
 
 const VisualBadge = styled.span`
@@ -826,6 +839,10 @@ const VisualTitle = styled.h2`
   font-family: "Poppins-Bold";
   font-size: clamp(30px, 3vw, 40px);
   line-height: 1.08;
+
+  @media (max-width: 420px) {
+    font-size: 28px;
+  }
 `;
 
 const VisualText = styled.p`
@@ -955,6 +972,10 @@ const LogoRing = styled.div`
     border-radius: inherit;
     background: rgba(7, 11, 18, 0.86);
     border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  @media (max-width: 420px) {
+    width: 180px;
   }
 `;
 

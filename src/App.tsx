@@ -7,7 +7,7 @@ import { ParallaxProvider } from "react-scroll-parallax";
 import styled from "styled-components";
 
 const Container = styled.div`
-  /* overflow-x: 'hidden'; */
+  overflow-x: hidden;
 `;
 
 function App() {

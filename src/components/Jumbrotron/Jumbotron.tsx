@@ -10,6 +10,10 @@ const Section = styled.section`
   width: 100%;
   padding: 60px 20px 0;
   box-sizing: border-box;
+
+  @media (max-width: 614px) {
+    padding: 84px 20px 0;
+  }
 `;
 
 const Shell = styled.div`
@@ -97,6 +101,12 @@ const StepCard = styled.article`
     background: radial-gradient(circle at top right, rgba(53, 173, 216, 0.18), transparent 38%);
     pointer-events: none;
   }
+
+  @media (max-width: 614px) {
+    min-height: 0;
+    padding: 22px;
+    border-radius: 24px;
+  }
 `;
 
 const StepNumber = styled.span`
@@ -115,6 +125,11 @@ const StepNumber = styled.span`
 const StepIcon = styled.img`
   width: 64px;
   height: 64px;
+
+  @media (max-width: 614px) {
+    width: 56px;
+    height: 56px;
+  }
 `;
 
 const StepTitle = styled.h3`
@@ -122,6 +137,10 @@ const StepTitle = styled.h3`
   color: #ffffff;
   font-family: "Poppins Bold";
   font-size: 24px;
+
+  @media (max-width: 614px) {
+    font-size: 22px;
+  }
 `;
 
 const StepText = styled.p`
@@ -130,6 +149,11 @@ const StepText = styled.p`
   font-family: "Poppins Regular";
   font-size: 16px;
   line-height: 1.8;
+
+  @media (max-width: 614px) {
+    font-size: 15px;
+    line-height: 1.7;
+  }
 `;
 
 const steps = [

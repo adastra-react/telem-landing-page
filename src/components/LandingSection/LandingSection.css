@@ -384,12 +384,26 @@
     gap: 28px;
   }
 
+  .landing-section-main-image-cont {
+    display: none;
+  }
+
   .landing-section-main-text {
     font-size: 44px;
   }
 
   .landing-section-secondary-text {
     font-size: 17px;
+  }
+
+  .landing-section-feature-list {
+    gap: 10px;
+  }
+
+  .landing-section-feature-list span {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
   }
 
   .input__wrap {
@@ -427,5 +441,43 @@
   .spline-badge-bottom {
     left: 16px;
     bottom: 16px;
+  }
+}
+
+@media only screen and (max-width: 420px) {
+  .landing-page-tagline {
+    width: calc(100% - 24px);
+  }
+
+  .landing-section-main-text {
+    font-size: 38px;
+  }
+
+  .landing-section-secondary-text {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .landing-page-form-shell {
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  .landing-page-form-header strong {
+    font-size: 17px;
+  }
+
+  .landing-page-input-container input,
+  .landing-page-input-container button {
+    min-height: 52px;
+  }
+
+  .spline-wrapper {
+    border-radius: 24px;
+  }
+
+  .spline-badge {
+    padding: 10px 12px;
+    font-size: 11px;
   }
 }

@@ -11,6 +11,10 @@ const Section = styled.section`
   width: 100%;
   padding: 110px 20px 0;
   box-sizing: border-box;
+
+  @media (max-width: 614px) {
+    padding-top: 84px;
+  }
 `;
 
 const Shell = styled.div`
@@ -154,6 +158,11 @@ const FeatureVisual = styled.div`
   @media (max-width: 614px) {
     min-height: 360px;
   }
+
+  @media (max-width: 420px) {
+    min-height: 320px;
+    border-radius: 26px;
+  }
 `;
 
 const PhoneFrame = styled.div`
@@ -164,6 +173,11 @@ const PhoneFrame = styled.div`
   justify-content: center;
   gap: clamp(18px, 4vw, 42px);
   z-index: 1;
+
+  @media (max-width: 420px) {
+    inset: 20px 18px 18px;
+    gap: 18px;
+  }
 `;
 
 const PhoneImage = styled.img`
@@ -180,12 +194,20 @@ const PhoneImage = styled.img`
   @media (max-width: 614px) {
     width: min(44%, 170px);
   }
+
+  @media (max-width: 420px) {
+    width: min(45%, 142px);
+  }
 `;
 
 const DashboardFrame = styled.div`
   position: absolute;
   inset: 18px 22px 20px;
   z-index: 1;
+
+  @media (max-width: 420px) {
+    inset: 18px 16px 18px;
+  }
 `;
 
 const DashboardImage = styled.img`
@@ -221,6 +243,21 @@ const DashboardImage = styled.img`
           top: 50px;
         `}
   }
+
+  @media (max-width: 420px) {
+    width: ${(props) =>
+      props.$variant === "front" ? "82%" : "76%"};
+    ${(props) =>
+      props.$variant === "front"
+        ? `
+          left: 2%;
+          bottom: 4px;
+        `
+        : `
+          right: -1%;
+          top: 52px;
+        `}
+  }
 `;
 
 const FloatingBadge = styled.div`
@@ -234,6 +271,18 @@ const FloatingBadge = styled.div`
   font-family: "Poppins Regular";
   font-size: 13px;
   backdrop-filter: blur(14px);
+
+  @media (max-width: 614px) {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  @media (max-width: 420px) {
+    padding: 9px 11px;
+    border-radius: 14px;
+    font-size: 11px;
+    max-width: 140px;
+  }
 `;
 
 function ParallaxSections() {

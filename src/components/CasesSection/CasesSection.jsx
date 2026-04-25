@@ -10,6 +10,10 @@ const Section = styled.section`
   width: 100%;
   padding: 110px 20px 0;
   box-sizing: border-box;
+
+  @media (max-width: 614px) {
+    padding-top: 84px;
+  }
 `;
 
 const Shell = styled.div`
@@ -93,6 +97,12 @@ const Card = styled.article`
     background: radial-gradient(circle at top right, rgba(53, 173, 216, 0.15), transparent 36%);
     pointer-events: none;
   }
+
+  @media (max-width: 614px) {
+    min-height: 0;
+    padding: 22px;
+    border-radius: 24px;
+  }
 `;
 
 const CardIndex = styled.span`
@@ -106,6 +116,11 @@ const CardIndex = styled.span`
 const CardIcon = styled.img`
   width: 56px;
   height: 56px;
+
+  @media (max-width: 614px) {
+    width: 50px;
+    height: 50px;
+  }
 `;
 
 const CardTitle = styled.h3`
@@ -113,6 +128,10 @@ const CardTitle = styled.h3`
   color: #ffffff;
   font-family: "Poppins Bold";
   font-size: 24px;
+
+  @media (max-width: 614px) {
+    font-size: 22px;
+  }
 `;
 
 const CardText = styled.p`
@@ -122,6 +141,11 @@ const CardText = styled.p`
   font-family: "Poppins Regular";
   font-size: 16px;
   line-height: 1.8;
+
+  @media (max-width: 614px) {
+    font-size: 15px;
+    line-height: 1.7;
+  }
 `;
 
 const useCases = [
